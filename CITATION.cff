@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the source author, title, and this digital edition."
+title: "Tales of the Mahjar: Complete English Translation and Qalam Campaign Edition"
+type: book
+authors:
+  - family-names: "Ḥaddād"
+    given-names: "ʿAbd al-Masīḥ"
+date-released: 2026-07-18
+version: 1.0.0
+license: CC-BY-4.0
+keywords:
+  - mahjar
+  - Arab American literature
+  - Little Syria
+  - Al Qalam
+  - Pen League
