@@ -222,6 +222,7 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
           <div class="hero-actions">
             <a class="button" href="#campaign">See the two demands</a>
             <a class="button button--quiet" href="#read">Read the book</a>
+            <a class="button button--quiet" href="{html.escape(links["source"], quote=True)}" target="_blank" rel="noopener noreferrer">Read the Arabic original</a>
           </div>
         </div>
       </div>
@@ -285,6 +286,7 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
       <div class="wrap">
         <p class="eyebrow">Open edition</p>
         <h2 class="section-title">Take the text with you.</h2>
+        <p class="source-note source-note--on-dark">The original Arabic text is available in the <a href="{html.escape(links["source"], quote=True)}" target="_blank" rel="noopener noreferrer">Hindawi Foundation digital edition</a>.</p>
         <div class="download-grid">
           <a class="download-link" href="txt/tales-of-the-mahjar-complete.txt" download><small>UTF-8 · TXT</small><strong>Complete text</strong></a>
           <a class="download-link" href="tales-of-the-mahjar-txt.zip" download><small>ZIP · 35 sections + complete</small><strong>Chapter TXT archive</strong></a>
@@ -305,7 +307,7 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
         <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
       </div>
       <div class="reader-prose">
-        <aside class="request-text" aria-label="Translation notice"><strong>Edition notice.</strong> {html.escape(campaign["translation_notice"])}</aside>
+        <aside class="request-text" aria-label="Translation notice"><strong>Edition notice.</strong> {html.escape(campaign["translation_notice"])} <a href="{html.escape(links["source"], quote=True)}" target="_blank" rel="noopener noreferrer">Read the Arabic original.</a></aside>
         {book}
       </div>
       <nav class="reader-pager" aria-label="Chapter navigation">

@@ -83,6 +83,8 @@ def check_site() -> None:
     require("Add Haddad to the central sculpture." in site, "second demand missing")
     require("A widely reproduced 1920 Pen League group photograph" in site, "common-photo description missing")
     require("The Arab American National Museum’s Pen League exhibition identifies Haddad" not in site, "common photograph is misattributed to one museum")
+    require(site.count("Read the Arabic original") >= 2, "Arabic original is not linked from the reading surfaces")
+    require("https://www.hindawi.org/books/97517380/" in site, "Arabic source-edition URL missing")
     require("Send the request to the Washington Street Historical Society." in site, "campaign addressee is wrong")
     require("Send the request to Al Qalam." not in site, "artwork must not be treated as the campaign addressee")
     parser = SiteParser()

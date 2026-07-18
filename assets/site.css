@@ -240,6 +240,8 @@ main { overflow: clip; }
 .downloads { background: var(--ink); color: #fff; }
 .downloads .eyebrow { color: #d4a632; }
 .downloads .section-title { max-width: 10ch; }
+.source-note--on-dark { margin-left: 0; color: #bbb; }
+.source-note--on-dark a { color: #fff; }
 .download-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
