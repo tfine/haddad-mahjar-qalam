@@ -72,9 +72,9 @@
     {
       "number": "02",
       "label": "The monument",
-      "text": "The Washington Street Historical Society’s current Al Qalam guide names other writers but omits Haddad. Its submission page explicitly invites additional information and names to add, but that invitation now comes too late to remedy the omission through the artwork’s original selection process.",
-      "link_label": "Review the page inviting names to add",
-      "url": "https://alqalamjourney.org/en/send_in"
+      "text": "The Washington Street Historical Society’s current Al Qalam guide names other writers but omits Haddad. Its About page contains a general invitation asking whether visitors have additional information, stories, or names to add, but it does not identify this as a formal process for revising the sculpture’s roster. In any case, the invitation now comes too late to remedy the omission through the artwork’s original selection process.",
+      "link_label": "Review the About page containing “names to add”",
+      "url": "https://alqalamjourney.org/en/about_wshs"
     },
     {
       "number": "03",
@@ -113,7 +113,7 @@
   },
   "links": {
     "wshs_contact": "mailto:wshsnyc@gmail.com?subject=Al%20Qalam%20Monument",
-    "wshs_names_submission": "https://alqalamjourney.org/en/send_in",
+    "wshs_names_invitation": "https://alqalamjourney.org/en/about_wshs",
     "wshs": "https://washingtonstreethistoricalsociety.org/",
     "official_qalam": "https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park",
     "wsag": "https://washingtonstreet.group/",

@@ -281,7 +281,7 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
         <div>
           <p class="eyebrow">Add your voice</p>
           <h2 class="section-title">Send the request to the Washington Street Historical Society.</h2>
-          <p>Copy this request, edit it in your own voice, and email it to the Society through its general contact address. The Society’s separate Al Qalam form invites additional information, stories, and <a href="{html.escape(links["wshs_names_submission"], quote=True)}" target="_blank" rel="noopener noreferrer">“names to add”</a>; it is cited below as evidence and is not the delivery channel for this campaign request.</p>
+          <p>Copy this request, edit it in your own voice, and email it to the Society through its general contact address. The Society’s Al Qalam <a href="{html.escape(links["wshs_names_invitation"], quote=True)}" target="_blank" rel="noopener noreferrer">About page contains the phrase “names to add”</a> and directs visitors to a general story form, but it does not establish a formal process for revising the sculpture’s roster. It is cited below as evidence and is not the delivery channel for this campaign request.</p>
         </div>
         <div>
           <blockquote class="request-text" data-request-text>{html.escape(campaign["submission_request"])}</blockquote>
