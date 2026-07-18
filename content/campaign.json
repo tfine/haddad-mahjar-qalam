@@ -52,7 +52,7 @@
       "text": "Treat the July 2026 wording as interim, release the proposed draft publicly, and return it to Community Board 1 before final fabrication."
     }
   ],
-  "submission_request": "I support a complete and credible Al Qalam: Poets in the Park. Please convene a neutral academic committee of independent scholars of mahjar literature, migration, and public history to revise the interpretive sign, explicitly naming ʿAbd al-Masīḥ Ḥaddād and presenting the community’s overlapping historical identities with balance. Please also add Haddad to the central Al Qalam sculpture and use the same transparent scholarly process to evaluate other omitted Pen League members. Haddad was a founding member of al-Rābiṭa al-Qalamiyya, the editor of al-Sāʾiḥ, and the author of the 1921 collection Ḥikāyāt al-Mahjar. The scholarly, archival, and textual evidence is collected in this site.",
+  "submission_request": "To the Washington Street Historical Society: I support a complete and credible Al Qalam: Poets in the Park. Please convene a neutral academic committee of independent scholars of mahjar literature, migration, and public history to revise the interpretive sign, explicitly naming ʿAbd al-Masīḥ Ḥaddād and presenting the community’s overlapping historical identities with balance. Please also add Haddad to the central Al Qalam sculpture and use the same transparent scholarly process to evaluate other omitted Pen League members. Haddad was a founding member of al-Rābiṭa al-Qalamiyya, the editor of al-Sāʾiḥ, and the author of the 1921 collection Ḥikāyāt al-Mahjar. The scholarly, archival, and textual evidence is collected in this site.",
   "evidence": [
     {
       "number": "01",
@@ -71,7 +71,7 @@
     {
       "number": "03",
       "label": "The monument",
-      "text": "Al Qalam’s current guide names other writers but omits Haddad, while its official submission page explicitly invites additional information and names to add.",
+      "text": "The Washington Street Historical Society’s current Al Qalam guide names other writers but omits Haddad, while the Society’s submission page explicitly invites additional information and names to add.",
       "link_label": "Review the current Al Qalam guide",
       "url": "https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park"
     },
@@ -111,7 +111,8 @@
     "source_file": "documents/Al_Qalam_Sign_Text_Diff_CB1.pdf"
   },
   "links": {
-    "official_submission": "https://alqalamjourney.org/en/send_in",
+    "wshs_submission": "https://alqalamjourney.org/en/send_in",
+    "wshs": "https://washingtonstreethistoricalsociety.org/",
     "official_qalam": "https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park",
     "wsag": "https://washingtonstreet.group/",
     "source": "https://www.hindawi.org/books/97517380/"

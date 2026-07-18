@@ -21,6 +21,7 @@ DOCUMENTS = ROOT / "documents"
 DIST = ROOT / "dist"
 TXT_DIR = DIST / "txt"
 DOWNLOADS = DIST / "downloads"
+EMBED_DIR = DIST / "embed"
 NOTE_RE = re.compile(r"\[\[FN:([^\]]+)\]\]")
 ITALIC_RE = re.compile(r"\*([^*\n]+)\*")
 DOC_RE = re.compile(r"\d{2}_.+\.md$")
@@ -255,14 +256,14 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
       <div class="wrap action-grid">
         <div>
           <p class="eyebrow">Add your voice</p>
-          <h2 class="section-title">Send the request to Al Qalam.</h2>
-          <p>Al Qalam’s own site invites additional information, stories, and names. Copy this request, edit it in your own voice, and submit it through the official form.</p>
+          <h2 class="section-title">Send the request to the Washington Street Historical Society.</h2>
+          <p>The Society’s Al Qalam site invites additional information, stories, and names. Copy this request, edit it in your own voice, and submit it to the Washington Street Historical Society through its form.</p>
         </div>
         <div>
           <blockquote class="request-text" data-request-text>{html.escape(campaign["submission_request"])}</blockquote>
           <div class="action-buttons">
             <button class="button" type="button" data-copy-request>Copy the request</button>
-            <a class="button button--quiet" href="{html.escape(links["official_submission"], quote=True)}" target="_blank" rel="noopener noreferrer">Open the official submission page</a>
+            <a class="button button--quiet" href="{html.escape(links["wshs_submission"], quote=True)}" target="_blank" rel="noopener noreferrer">Open the Society’s submission page</a>
           </div>
           <p class="copy-status" data-copy-status aria-live="polite"></p>
         </div>
@@ -362,6 +363,19 @@ def write_txt(documents: list[Document], numbers: dict[str, int], notes: dict[st
     (TXT_DIR / "tales-of-the-mahjar-complete.txt").write_text("\n\n".join(complete_parts), encoding="utf-8", newline="\n")
 
 
+def write_embed(documents: list[Document], numbers: dict[str, int], notes: dict[str, str]) -> None:
+    """Write host-neutral fragments for a site-native reader."""
+    EMBED_DIR.mkdir(parents=True, exist_ok=True)
+    fragment = "\n".join(section_html(document, numbers, notes) for document in documents) + "\n"
+    (EMBED_DIR / "book.html").write_text(fragment, encoding="utf-8", newline="\n")
+    toc = [{"title": document.title, "anchor": document.anchor} for document in documents]
+    (EMBED_DIR / "toc.json").write_text(
+        json.dumps(toc, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
 def zip_write(archive: zipfile.ZipFile, name: str, data: bytes | str, compression: int = zipfile.ZIP_DEFLATED) -> None:
     payload = data.encode("utf-8") if isinstance(data, str) else data
     info = zipfile.ZipInfo(name, ZIP_TIME)
@@ -445,6 +459,8 @@ def write_manifest(campaign: dict, documents: list[Document], numbers: dict[str,
         "tales-of-the-mahjar.epub",
         "tales-of-the-mahjar-txt.zip",
         "txt/tales-of-the-mahjar-complete.txt",
+        "embed/book.html",
+        "embed/toc.json",
         "downloads/Al_Qalam_Sign_CB1_Presentation_Todd_Fine.pptx",
         "downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf",
     ]
@@ -489,6 +505,7 @@ def main() -> None:
     (DIST / "index.html").write_text(site, encoding="utf-8", newline="\n")
     (DIST / "hikayat-al-mahjar-single-page.html").write_text(site, encoding="utf-8", newline="\n")
     write_txt(documents, numbers, notes)
+    write_embed(documents, numbers, notes)
     build_txt_archive()
     build_epub(campaign, documents, numbers, notes)
     copy_documents()

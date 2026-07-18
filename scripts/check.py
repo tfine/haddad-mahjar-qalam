@@ -81,6 +81,8 @@ def check_site() -> None:
     require("AI-assisted working translation" in site, "AI translation disclosure missing from HTML")
     require("A neutral academic committee for the sign." in site, "first demand missing")
     require("Add Haddad to the central sculpture." in site, "second demand missing")
+    require("Send the request to the Washington Street Historical Society." in site, "campaign addressee is wrong")
+    require("Send the request to Al Qalam." not in site, "artwork must not be treated as the campaign addressee")
     parser = SiteParser()
     parser.feed(site)
     require(len(parser.ids) == len(set(parser.ids)), "duplicate HTML ids found")
@@ -144,6 +146,19 @@ def check_documents() -> None:
         require(sha(source) == sha(output), f"campaign document changed during copy: {name}")
 
 
+def check_embed() -> None:
+    fragment = DIST / "embed" / "book.html"
+    toc_path = DIST / "embed" / "toc.json"
+    require(fragment.exists() and toc_path.exists(), "embeddable reader files are missing")
+    content = fragment.read_text(encoding="utf-8")
+    require(content.count('class="book-section"') == 35, "embedded reader must contain 35 sections")
+    require(content.count('class="note-back"') == 118, "embedded reader must contain 118 note backlinks")
+    require("[[FN:" not in content, "unresolved note marker in embedded reader")
+    toc = json.loads(toc_path.read_text(encoding="utf-8"))
+    require(len(toc) == 35, "embedded reader TOC must contain 35 sections")
+    require(toc[2]["title"] == "1. The Autocrat", "embedded reader TOC numbering is wrong")
+
+
 def check_reproducibility() -> None:
     names = [
         "index.html",
@@ -164,6 +179,7 @@ def main() -> None:
     check_txt(documents)
     check_epub()
     check_documents()
+    check_embed()
     check_reproducibility()
     print("PASS: sources, demands, disclosure, HTML, links, TXT, EPUB, documents, and reproducibility")
 

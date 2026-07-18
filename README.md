@@ -39,6 +39,7 @@ make serve
 | Community Board 1 presentation | `dist/downloads/Al_Qalam_Sign_CB1_Presentation_Todd_Fine.pptx` |
 | Original/revised sign comparison | `dist/downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf` |
 | Build inventory and checksums | `dist/manifest.json`, `dist/SHA256SUMS.txt` |
+| Host-site reader fragment | `dist/embed/book.html`, `dist/embed/toc.json` |
 
 ## Repository layout
 
@@ -47,6 +48,7 @@ make serve
 - `assets/` — source CSS and JavaScript, inlined by the generator
 - `scripts/build.py` — deterministic multi-format generator
 - `scripts/check.py` — structural and reproducibility audit
+- `dist/embed/` — generated host-neutral reader fragment and contents metadata for Astro integration
 - `design/concepts/` — accepted visual concepts used to establish the editorial direction
 - `docs/INTEGRATION.md` — incorporation notes for `washingtonstreet.group`
 - `dist/` — generated, deployable output
