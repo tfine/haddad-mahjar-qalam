@@ -94,6 +94,7 @@ def check_site() -> None:
     require("deliver its recommendations to NYC Parks" in site, "NYC Parks is not designated to receive the committee recommendations")
     require("Department of Cultural Affairs" not in site, "Cultural Affairs is incorrectly assigned a role in the sign review")
     require("Please convene a neutral academic committee" not in site, "the Society is still presumed to administer the committee")
+    require("should not be presumed to administer or control" not in site, "campaign unnecessarily excludes the Society from committee administration")
     require("invitation now comes too late to remedy the omission" in site, "late names-to-add invitation is not explained")
     require("https://alqalamjourney.org/en/send_in" in site, "names-to-add page is not linked")
     require("Poets in the Park" not in site, "disallowed Al Qalam subtitle remains in campaign copy")
