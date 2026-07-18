@@ -5,7 +5,7 @@ This standalone repository publishes a complete AI-assisted English working tran
 The campaign has exactly two demands:
 
 1. Establish an independently administered neutral academic committee to review the historical sign, including the questions raised by Haddad’s omission, and recommend an accurate, balanced account of the community’s overlapping Ottoman Syrian, Lebanese, Syrian, Palestinian, Arab, and American contexts. The Washington Street Historical Society may participate, while the committee delivers its recommendations to NYC Parks.
-2. Add Haddad to the central Al Qalam sculpture and evaluate other omitted Pen League members through the same transparent scholarly process.
+2. Add Haddad’s name in English and Arabic to the central Al Qalam sculpture, following the treatment of the other writers. The central roster need not match the authors quoted on the benches one-for-one, and the same transparent scholarly process should consider three additional Pen League members.
 
 The requested process would treat the July 2026 wording as interim, publish the committee’s source memorandum and draft, invite public review, and deliver the recommendations to NYC Parks—with copies to the Society and Community Board 1—before fabrication.
 
