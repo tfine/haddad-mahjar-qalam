@@ -71,34 +71,27 @@
     },
     {
       "number": "02",
-      "label": "The photographic record",
-      "text": "A widely reproduced 1920 Pen League group photograph shows Haddad with Nasib Arida, Kahlil Gibran, and Mikhail Naimy. It circulates in numerous publications and collections and is not attributed here to any single museum as its sole source.",
-      "link_label": "View a public-domain copy of the photograph",
-      "url": "https://commons.wikimedia.org/wiki/File:Algunos_miembros_de_Al-Rabita_al-Qalamiyya.jpg"
-    },
-    {
-      "number": "03",
       "label": "The monument",
       "text": "The Washington Street Historical Society’s current Al Qalam guide names other writers but omits Haddad, while the Society’s submission page explicitly invites additional information and names to add.",
       "link_label": "Review the current Al Qalam guide",
       "url": "https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park"
     },
     {
-      "number": "04",
+      "number": "03",
       "label": "The book",
       "text": "This repository makes Haddad’s preface and all thirty-two stories available in English, with critical notes and reproducible TXT, EPUB, and HTML editions.",
       "link_label": "Read the source edition",
       "url": "https://www.hindawi.org/books/97517380/"
     },
     {
-      "number": "05",
+      "number": "04",
       "label": "The sign text",
       "text": "A paragraph-by-paragraph document marks wording removed from the original historical sign and wording added in the July 2026 replacement.",
       "link_label": "Download the sign-text comparison",
       "url": "downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf"
     },
     {
-      "number": "06",
+      "number": "05",
       "label": "Community Board 1 briefing",
       "text": "Todd Fine’s July 2026 briefing documents the sign revision, Haddad’s omission, and a proposed independent public-history review for Community Board 1.",
       "link_label": "Download the Community Board 1 presentation",

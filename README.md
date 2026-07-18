@@ -58,14 +58,12 @@ Edit canonical text in `content/`; do not hand-edit generated files in `dist/`.
 
 ## Evidence and source policy
 
-The site distinguishes among peer-reviewed scholarship, museum/archive documentation, official monument material, the source book, and campaign-prepared documents. Linking an institution does not imply that institution’s endorsement.
+The site distinguishes among peer-reviewed scholarship, official monument material, the source book, and campaign-prepared documents. Linking an institution does not imply that institution’s endorsement.
 
 Key sources include:
 
 - the [current Al Qalam guide](https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park) and its [official page inviting names to add](https://alqalamjourney.org/en/send_in);
 - Benjamin Smith’s peer-reviewed study in [*Mashriq & Mahjar*](https://lebanesestudies.ojs.chass.ncsu.edu/index.php/mashriq/article/view/247);
-- a [public-domain copy of the widely reproduced 1920 Pen League group photograph](https://commons.wikimedia.org/wiki/File:Algunos_miembros_de_Al-Rabita_al-Qalamiyya.jpg);
-- the Arab American National Museum’s [Pen League digital collection](https://aanm.contentdm.oclc.org/digital/collection/p16806coll19), one of several institutional presentations of the League; and
 - the [Safahat/Hindawi contributor portrait of Haddad](https://www.safahat.org/contributors/63616315/) and the revised-sign image reproduced in the Community Board 1 presentation; and
 - the Hindawi Foundation’s [Arabic digital edition](https://www.hindawi.org/books/97517380/).
 
