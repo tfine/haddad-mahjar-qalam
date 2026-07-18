@@ -88,6 +88,8 @@ def check_site() -> None:
     require("media/al-qalam-revised-sign.webp" in site, "revised-sign image is missing near the campaign opening")
     require("The sign’s wording makes Haddad’s omission conspicuous." in site, "sign-slight analysis is missing")
     require("can read as a slight to Haddad’s foundational role" in site, "sign-slight interpretation is missing")
+    require("assigns them to Lebanon or Syria" in site, "revised sign’s national classifications are not explained")
+    require("compounds rather than resolves the problem" in site, "relationship between the sign change and Haddad’s omission is missing")
     require("independently administered" in site, "committee independence is not explicit")
     require("deliver its recommendations to NYC Parks" in site, "NYC Parks is not designated to receive the committee recommendations")
     require("Please convene a neutral academic committee" not in site, "the Society is still presumed to administer the committee")
