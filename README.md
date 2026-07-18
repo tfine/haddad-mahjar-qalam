@@ -4,10 +4,10 @@ This standalone repository publishes a complete AI-assisted English working tran
 
 The campaign has exactly two demands:
 
-1. Convene a neutral academic committee to revise the historical sign, name Haddad, and provide a balanced account of the community’s overlapping Ottoman Syrian, Lebanese, Syrian, Palestinian, Arab, and American contexts.
+1. Establish an independently administered neutral academic committee to review the historical sign, name Haddad, and provide a balanced account of the community’s overlapping Ottoman Syrian, Lebanese, Syrian, Palestinian, Arab, and American contexts. The Washington Street Historical Society may participate, while the committee delivers its recommendations to NYC Parks.
 2. Add Haddad to the central Al Qalam sculpture and evaluate other omitted Pen League members through the same transparent scholarly process.
 
-The Community Board 1 materials refine the requested process: treat the July 2026 wording as interim, publish the committee’s source memorandum and draft, invite public review, and return the proposed wording to the board before fabrication.
+The requested process would treat the July 2026 wording as interim, publish the committee’s source memorandum and draft, invite public review, and deliver the recommendations to NYC Parks—with copies to the Society, the Department of Cultural Affairs, and Community Board 1—before fabrication.
 
 ## Translation notice
 
