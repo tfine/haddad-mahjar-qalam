@@ -19,6 +19,7 @@ For integration into an existing layout:
 | `dist/tales-of-the-mahjar.epub` | `/assets/qalam/tales-of-the-mahjar.epub` |
 | `dist/tales-of-the-mahjar-txt.zip` | `/assets/qalam/tales-of-the-mahjar-txt.zip` |
 | `dist/txt/` | `/assets/qalam/txt/` |
+| `dist/media/` | `/assets/qalam/media/` |
 | `dist/downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf` | `/assets/qalam/Al_Qalam_Sign_Text_Diff_CB1.pdf` |
 | `dist/downloads/Al_Qalam_Sign_CB1_Presentation_Todd_Fine.pptx` | `/assets/qalam/Al_Qalam_Sign_CB1_Presentation_Todd_Fine.pptx` |
 

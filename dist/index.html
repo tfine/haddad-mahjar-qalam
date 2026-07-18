@@ -162,6 +162,46 @@ main { overflow: clip; }
   text-transform: uppercase;
 }
 
+.visual-record {
+  padding: clamp(3.5rem, 7vw, 7rem) 0;
+  border-bottom: 1px solid var(--ink);
+}
+.visual-grid {
+  display: grid;
+  grid-template-columns: minmax(11rem, .55fr) minmax(22rem, 1.25fr) minmax(13rem, .7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.media-figure { margin: 0; }
+.media-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+.media-figure--portrait img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 12%;
+}
+.media-figure figcaption {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .7rem;
+  line-height: 1.45;
+}
+.media-figure figcaption a { color: inherit; }
+.visual-copy .section-title { max-width: 11ch; font-size: clamp(2.5rem, 4.8vw, 5rem); }
+.visual-copy > p:not(.eyebrow):not(.source-note) {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+}
+.visual-copy .source-note { margin-left: 0; }
+
 .section-head {
   display: grid;
   grid-template-columns: minmax(18rem, .8fr) minmax(20rem, 1.2fr);
@@ -387,6 +427,9 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
   .download-link:nth-child(-n+2) { border-bottom: 1px solid #777; }
   .evidence-item { grid-template-columns: 3rem 8rem 1fr; }
   .evidence-item a { grid-column: 3; }
+  .visual-grid { grid-template-columns: 1fr 1fr; }
+  .visual-copy { grid-column: 1 / -1; grid-row: 2; }
+  .media-figure--sign { grid-column: 2; grid-row: 1; }
 }
 
 @media (max-width: 680px) {
@@ -424,6 +467,10 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
   .reader-pager { grid-template-columns: 1fr; }
   .reader-pager a:last-child { border-top: 1px solid var(--ink); border-left: 0; }
   .site-footer { grid-template-columns: 1fr; }
+  .visual-grid { grid-template-columns: 1fr; }
+  .visual-copy, .media-figure--sign { grid-column: auto; grid-row: auto; }
+  .media-figure { max-width: 22rem; }
+  .visual-copy { max-width: none; }
 }
 
 @media print {
@@ -462,7 +509,7 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
           <h1 class="display">Put ʿAbd al-Masīḥ Ḥaddād back in the record.</h1>
         </div>
         <div>
-          <p class="hero-dek">A complete English translation of Tales of the Mahjar—and the documentary case for adding its author to Al Qalam: Poets in the Park.</p>
+          <p class="hero-dek">A complete English translation of Tales of the Mahjar—and the documentary case for adding its author to the Al Qalam monument.</p>
           <div class="hero-actions">
             <a class="button" href="#campaign">See the two demands</a>
             <a class="button button--quiet" href="#read">Read the book</a>
@@ -471,6 +518,26 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
         </div>
       </div>
       <div class="wrap hero-facts"><span>Founding member</span><span>Editor of al-Sāʾiḥ</span><span>Omitted from Al Qalam</span></div>
+    </section>
+
+    <section class="visual-record" aria-labelledby="visual-record-title">
+      <div class="wrap visual-grid">
+        <figure class="media-figure media-figure--portrait">
+          <a href="https://www.safahat.org/contributors/63616315/" target="_blank" rel="noopener noreferrer"><img src="media/abd-al-masih-haddad.jpg" width="166" height="222" alt="Portrait of ʿAbd al-Masīḥ Ḥaddād in a suit and tie" loading="eager" decoding="async" /></a>
+          <figcaption>ʿAbd al-Masīḥ Ḥaddād, in a portrait reproduced by Safahat/Hindawi. <a href="https://www.safahat.org/contributors/63616315/" target="_blank" rel="noopener noreferrer">Source.</a></figcaption>
+        </figure>
+        <div class="visual-copy">
+          <p class="eyebrow">What the sign implies</p>
+          <h2 class="section-title" id="visual-record-title">The sign’s wording makes Haddad’s omission conspicuous.</h2>
+          <p>The revised sign introduces its selective roster with “Among these writers whose work is reflected in this artwork are …” It names Nadra Haddad and eight other writers, but not ʿAbd al-Masīḥ Ḥaddād.</p>
+          <p>The next paragraph says the Pen League was “formed first in 1916 and reconstituted in 1920,” yet does not name the co-founder linked to that first formation. Because the sign selectively names writers and then calls Gibran “their most famous member,” the cumulative wording can read as a slight to Haddad’s foundational role—even if no slight was intended.</p>
+          <p class="source-note"><a href="downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf">Read the complete original-and-revised sign comparison.</a></p>
+        </div>
+        <figure class="media-figure media-figure--sign">
+          <a href="downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf"><img src="media/al-qalam-revised-sign.webp" width="1170" height="1765" alt="The revised Al Qalam historical sign at Elizabeth H. Berger Plaza" loading="eager" decoding="async" /></a>
+          <figcaption>The revised Al Qalam sign, reproduced as documentary evidence from the Community Board 1 presentation, July 2026.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section" id="campaign">
@@ -533,7 +600,7 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
           <p>The Society’s Al Qalam site invites additional information, stories, and names. Copy this request, edit it in your own voice, and submit it to the Washington Street Historical Society through its form.</p>
         </div>
         <div>
-          <blockquote class="request-text" data-request-text>To the Washington Street Historical Society: I support a complete and credible Al Qalam: Poets in the Park. Please convene a neutral academic committee of independent scholars of mahjar literature, migration, and public history to revise the interpretive sign, explicitly naming ʿAbd al-Masīḥ Ḥaddād and presenting the community’s overlapping historical identities with balance. Please also add Haddad to the central Al Qalam sculpture and use the same transparent scholarly process to evaluate other omitted Pen League members. Haddad was a founding member of al-Rābiṭa al-Qalamiyya, the editor of al-Sāʾiḥ, and the author of the 1921 collection Ḥikāyāt al-Mahjar. The scholarly, archival, and textual evidence is collected in this site.</blockquote>
+          <blockquote class="request-text" data-request-text>To the Washington Street Historical Society: I support a complete and credible Al Qalam monument. Please convene a neutral academic committee of independent scholars of mahjar literature, migration, and public history to revise the interpretive sign, explicitly naming ʿAbd al-Masīḥ Ḥaddād and presenting the community’s overlapping historical identities with balance. Please also add Haddad to the central Al Qalam sculpture and use the same transparent scholarly process to evaluate other omitted Pen League members. Haddad was a founding member of al-Rābiṭa al-Qalamiyya, the editor of al-Sāʾiḥ, and the author of the 1921 collection Ḥikāyāt al-Mahjar. The scholarly, archival, and textual evidence is collected in this site.</blockquote>
           <div class="action-buttons">
             <button class="button" type="button" data-copy-request>Copy the request</button>
             <a class="button button--quiet" href="https://alqalamjourney.org/en/send_in" target="_blank" rel="noopener noreferrer">Open the Society’s submission page</a>

@@ -85,6 +85,11 @@ def check_site() -> None:
     require("The Arab American National Museum’s Pen League exhibition identifies Haddad" not in site, "common photograph is misattributed to one museum")
     require(site.count("Read the Arabic original") >= 2, "Arabic original is not linked from the reading surfaces")
     require("https://www.hindawi.org/books/97517380/" in site, "Arabic source-edition URL missing")
+    require("media/abd-al-masih-haddad.jpg" in site, "Haddad portrait is missing near the campaign opening")
+    require("media/al-qalam-revised-sign.webp" in site, "revised-sign image is missing near the campaign opening")
+    require("The sign’s wording makes Haddad’s omission conspicuous." in site, "sign-slight analysis is missing")
+    require("can read as a slight to Haddad’s foundational role" in site, "sign-slight interpretation is missing")
+    require("Poets in the Park" not in site, "disallowed Al Qalam subtitle remains in campaign copy")
     require("Send the request to the Washington Street Historical Society." in site, "campaign addressee is wrong")
     require("Send the request to Al Qalam." not in site, "artwork must not be treated as the campaign addressee")
     parser = SiteParser()
@@ -150,6 +155,14 @@ def check_documents() -> None:
         require(sha(source) == sha(output), f"campaign document changed during copy: {name}")
 
 
+def check_media() -> None:
+    for name in ("abd-al-masih-haddad.jpg", "al-qalam-revised-sign.webp"):
+        source = ROOT / "assets" / "images" / name
+        output = DIST / "media" / name
+        require(source.exists() and output.exists(), f"campaign image missing: {name}")
+        require(sha(source) == sha(output), f"campaign image changed during copy: {name}")
+
+
 def check_embed() -> None:
     fragment = DIST / "embed" / "book.html"
     toc_path = DIST / "embed" / "toc.json"
@@ -183,9 +196,10 @@ def main() -> None:
     check_txt(documents)
     check_epub()
     check_documents()
+    check_media()
     check_embed()
     check_reproducibility()
-    print("PASS: sources, demands, disclosure, HTML, links, TXT, EPUB, documents, and reproducibility")
+    print("PASS: sources, demands, disclosure, media, HTML, links, TXT, EPUB, documents, and reproducibility")
 
 
 if __name__ == "__main__":

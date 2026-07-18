@@ -1,6 +1,6 @@
 # Haddad, *Tales of the Mahjar*, and the Qalam campaign
 
-This standalone repository publishes a complete AI-assisted English working translation of ʿAbd al-Masīḥ Ḥaddād’s 1921 *Ḥikāyāt al-Mahjar* and a documentary campaign for a more complete Al Qalam: Poets in the Park.
+This standalone repository publishes a complete AI-assisted English working translation of ʿAbd al-Masīḥ Ḥaddād’s 1921 *Ḥikāyāt al-Mahjar* and a documentary campaign for a more complete Al Qalam monument.
 
 The campaign has exactly two demands:
 
@@ -40,12 +40,13 @@ make serve
 | Original/revised sign comparison | `dist/downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf` |
 | Build inventory and checksums | `dist/manifest.json`, `dist/SHA256SUMS.txt` |
 | Host-site reader fragment | `dist/embed/book.html`, `dist/embed/toc.json` |
+| Campaign portrait and revised-sign evidence | `dist/media/abd-al-masih-haddad.jpg`, `dist/media/al-qalam-revised-sign.webp` |
 
 ## Repository layout
 
 - `content/` — canonical Markdown translation, notes, and campaign copy
 - `documents/` — source campaign documents supplied for publication
-- `assets/` — source CSS and JavaScript, inlined by the generator
+- `assets/` — source CSS and JavaScript plus credited campaign images
 - `scripts/build.py` — deterministic multi-format generator
 - `scripts/check.py` — structural and reproducibility audit
 - `dist/embed/` — generated host-neutral reader fragment and contents metadata for Astro integration
@@ -65,6 +66,7 @@ Key sources include:
 - Benjamin Smith’s peer-reviewed study in [*Mashriq & Mahjar*](https://lebanesestudies.ojs.chass.ncsu.edu/index.php/mashriq/article/view/247);
 - a [public-domain copy of the widely reproduced 1920 Pen League group photograph](https://commons.wikimedia.org/wiki/File:Algunos_miembros_de_Al-Rabita_al-Qalamiyya.jpg);
 - the Arab American National Museum’s [Pen League digital collection](https://aanm.contentdm.oclc.org/digital/collection/p16806coll19), one of several institutional presentations of the League; and
+- the [Safahat/Hindawi contributor portrait of Haddad](https://www.safahat.org/contributors/63616315/) and the revised-sign image reproduced in the Community Board 1 presentation; and
 - the Hindawi Foundation’s [Arabic digital edition](https://www.hindawi.org/books/97517380/).
 
 ## Licensing

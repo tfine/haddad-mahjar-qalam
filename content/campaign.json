@@ -10,12 +10,20 @@
   "identifier": "urn:uuid:87c8e6f2-a24b-4b75-88f9-e01086723c1f",
   "hero": {
     "headline": "Put ʿAbd al-Masīḥ Ḥaddād back in the record.",
-    "dek": "A complete English translation of Tales of the Mahjar—and the documentary case for adding its author to Al Qalam: Poets in the Park.",
+    "dek": "A complete English translation of Tales of the Mahjar—and the documentary case for adding its author to the Al Qalam monument.",
     "facts": [
       "Founding member",
       "Editor of al-Sāʾiḥ",
       "Omitted from Al Qalam"
     ]
+  },
+  "visual_record": {
+    "title": "The sign’s wording makes Haddad’s omission conspicuous.",
+    "roster_text": "The revised sign introduces its selective roster with “Among these writers whose work is reflected in this artwork are …” It names Nadra Haddad and eight other writers, but not ʿAbd al-Masīḥ Ḥaddād.",
+    "formation_text": "The next paragraph says the Pen League was “formed first in 1916 and reconstituted in 1920,” yet does not name the co-founder linked to that first formation. Because the sign selectively names writers and then calls Gibran “their most famous member,” the cumulative wording can read as a slight to Haddad’s foundational role—even if no slight was intended.",
+    "portrait_caption": "ʿAbd al-Masīḥ Ḥaddād, in a portrait reproduced by Safahat/Hindawi.",
+    "portrait_source": "https://www.safahat.org/contributors/63616315/",
+    "sign_caption": "The revised Al Qalam sign, reproduced as documentary evidence from the Community Board 1 presentation, July 2026."
   },
   "availability_case": {
     "title": "A missing translation can produce a missing author.",
@@ -52,7 +60,7 @@
       "text": "Treat the July 2026 wording as interim, release the proposed draft publicly, and return it to Community Board 1 before final fabrication."
     }
   ],
-  "submission_request": "To the Washington Street Historical Society: I support a complete and credible Al Qalam: Poets in the Park. Please convene a neutral academic committee of independent scholars of mahjar literature, migration, and public history to revise the interpretive sign, explicitly naming ʿAbd al-Masīḥ Ḥaddād and presenting the community’s overlapping historical identities with balance. Please also add Haddad to the central Al Qalam sculpture and use the same transparent scholarly process to evaluate other omitted Pen League members. Haddad was a founding member of al-Rābiṭa al-Qalamiyya, the editor of al-Sāʾiḥ, and the author of the 1921 collection Ḥikāyāt al-Mahjar. The scholarly, archival, and textual evidence is collected in this site.",
+  "submission_request": "To the Washington Street Historical Society: I support a complete and credible Al Qalam monument. Please convene a neutral academic committee of independent scholars of mahjar literature, migration, and public history to revise the interpretive sign, explicitly naming ʿAbd al-Masīḥ Ḥaddād and presenting the community’s overlapping historical identities with balance. Please also add Haddad to the central Al Qalam sculpture and use the same transparent scholarly process to evaluate other omitted Pen League members. Haddad was a founding member of al-Rābiṭa al-Qalamiyya, the editor of al-Sāʾiḥ, and the author of the 1921 collection Ḥikāyāt al-Mahjar. The scholarly, archival, and textual evidence is collected in this site.",
   "evidence": [
     {
       "number": "01",

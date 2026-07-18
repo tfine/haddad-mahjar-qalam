@@ -17,11 +17,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 ASSETS = ROOT / "assets"
+IMAGES = ASSETS / "images"
 DOCUMENTS = ROOT / "documents"
 DIST = ROOT / "dist"
 TXT_DIR = DIST / "txt"
 DOWNLOADS = DIST / "downloads"
 EMBED_DIR = DIST / "embed"
+MEDIA_DIR = DIST / "media"
 NOTE_RE = re.compile(r"\[\[FN:([^\]]+)\]\]")
 ITALIC_RE = re.compile(r"\*([^*\n]+)\*")
 DOC_RE = re.compile(r"\d{2}_.+\.md$")
@@ -183,6 +185,7 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
     facts = "".join(f"<span>{html.escape(fact)}</span>" for fact in campaign["hero"]["facts"])
     h = campaign["hero"]
     avail = campaign["availability_case"]
+    visual = campaign["visual_record"]
     links = campaign["links"]
     first_title = html.escape(documents[0].title)
 
@@ -227,6 +230,26 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
         </div>
       </div>
       <div class="wrap hero-facts">{facts}</div>
+    </section>
+
+    <section class="visual-record" aria-labelledby="visual-record-title">
+      <div class="wrap visual-grid">
+        <figure class="media-figure media-figure--portrait">
+          <a href="{html.escape(visual["portrait_source"], quote=True)}" target="_blank" rel="noopener noreferrer"><img src="media/abd-al-masih-haddad.jpg" width="166" height="222" alt="Portrait of ʿAbd al-Masīḥ Ḥaddād in a suit and tie" loading="eager" decoding="async" /></a>
+          <figcaption>{html.escape(visual["portrait_caption"])} <a href="{html.escape(visual["portrait_source"], quote=True)}" target="_blank" rel="noopener noreferrer">Source.</a></figcaption>
+        </figure>
+        <div class="visual-copy">
+          <p class="eyebrow">What the sign implies</p>
+          <h2 class="section-title" id="visual-record-title">{html.escape(visual["title"])}</h2>
+          <p>{html.escape(visual["roster_text"])}</p>
+          <p>{html.escape(visual["formation_text"])}</p>
+          <p class="source-note"><a href="downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf">Read the complete original-and-revised sign comparison.</a></p>
+        </div>
+        <figure class="media-figure media-figure--sign">
+          <a href="downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf"><img src="media/al-qalam-revised-sign.webp" width="1170" height="1765" alt="The revised Al Qalam historical sign at Elizabeth H. Berger Plaza" loading="eager" decoding="async" /></a>
+          <figcaption>{html.escape(visual["sign_caption"])}</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section" id="campaign">
@@ -454,6 +477,12 @@ def copy_documents() -> None:
         shutil.copyfile(DOCUMENTS / name, DOWNLOADS / name)
 
 
+def copy_media() -> None:
+    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    for name in ("abd-al-masih-haddad.jpg", "al-qalam-revised-sign.webp"):
+        shutil.copyfile(IMAGES / name, MEDIA_DIR / name)
+
+
 def write_manifest(campaign: dict, documents: list[Document], numbers: dict[str, int]) -> None:
     artifacts = [
         "index.html",
@@ -463,6 +492,8 @@ def write_manifest(campaign: dict, documents: list[Document], numbers: dict[str,
         "txt/tales-of-the-mahjar-complete.txt",
         "embed/book.html",
         "embed/toc.json",
+        "media/abd-al-masih-haddad.jpg",
+        "media/al-qalam-revised-sign.webp",
         "downloads/Al_Qalam_Sign_CB1_Presentation_Todd_Fine.pptx",
         "downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf",
     ]
@@ -511,6 +542,7 @@ def main() -> None:
     build_txt_archive()
     build_epub(campaign, documents, numbers, notes)
     copy_documents()
+    copy_media()
     write_manifest(campaign, documents, numbers)
     print(f"Built {len(documents)} text sections and {len(numbers)} notes in {DIST}")
 

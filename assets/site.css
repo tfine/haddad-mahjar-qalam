@@ -152,6 +152,46 @@ main { overflow: clip; }
   text-transform: uppercase;
 }
 
+.visual-record {
+  padding: clamp(3.5rem, 7vw, 7rem) 0;
+  border-bottom: 1px solid var(--ink);
+}
+.visual-grid {
+  display: grid;
+  grid-template-columns: minmax(11rem, .55fr) minmax(22rem, 1.25fr) minmax(13rem, .7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.media-figure { margin: 0; }
+.media-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+.media-figure--portrait img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 12%;
+}
+.media-figure figcaption {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .7rem;
+  line-height: 1.45;
+}
+.media-figure figcaption a { color: inherit; }
+.visual-copy .section-title { max-width: 11ch; font-size: clamp(2.5rem, 4.8vw, 5rem); }
+.visual-copy > p:not(.eyebrow):not(.source-note) {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+}
+.visual-copy .source-note { margin-left: 0; }
+
 .section-head {
   display: grid;
   grid-template-columns: minmax(18rem, .8fr) minmax(20rem, 1.2fr);
@@ -377,6 +417,9 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
   .download-link:nth-child(-n+2) { border-bottom: 1px solid #777; }
   .evidence-item { grid-template-columns: 3rem 8rem 1fr; }
   .evidence-item a { grid-column: 3; }
+  .visual-grid { grid-template-columns: 1fr 1fr; }
+  .visual-copy { grid-column: 1 / -1; grid-row: 2; }
+  .media-figure--sign { grid-column: 2; grid-row: 1; }
 }
 
 @media (max-width: 680px) {
@@ -414,6 +457,10 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
   .reader-pager { grid-template-columns: 1fr; }
   .reader-pager a:last-child { border-top: 1px solid var(--ink); border-left: 0; }
   .site-footer { grid-template-columns: 1fr; }
+  .visual-grid { grid-template-columns: 1fr; }
+  .visual-copy, .media-figure--sign { grid-column: auto; grid-row: auto; }
+  .media-figure { max-width: 22rem; }
+  .visual-copy { max-width: none; }
 }
 
 @media print {
