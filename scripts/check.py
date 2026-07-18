@@ -91,6 +91,8 @@ def check_site() -> None:
     require("independently administered" in site, "committee independence is not explicit")
     require("deliver its recommendations to NYC Parks" in site, "NYC Parks is not designated to receive the committee recommendations")
     require("Please convene a neutral academic committee" not in site, "the Society is still presumed to administer the committee")
+    require("invitation now comes too late to remedy the omission" in site, "late names-to-add invitation is not explained")
+    require("https://alqalamjourney.org/en/send_in" in site, "names-to-add page is not linked")
     require("Poets in the Park" not in site, "disallowed Al Qalam subtitle remains in campaign copy")
     require("Send the request to the Washington Street Historical Society." in site, "campaign addressee is wrong")
     require("Send the request to Al Qalam." not in site, "artwork must not be treated as the campaign addressee")

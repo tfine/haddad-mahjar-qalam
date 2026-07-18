@@ -281,7 +281,7 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
         <div>
           <p class="eyebrow">Add your voice</p>
           <h2 class="section-title">Send the request to the Washington Street Historical Society.</h2>
-          <p>The Society’s Al Qalam site invites additional information, stories, and names. Copy this request, edit it in your own voice, and submit it to the Washington Street Historical Society through its form.</p>
+          <p>The Society’s Al Qalam site invites additional information, stories, and <a href="{html.escape(links["wshs_submission"], quote=True)}" target="_blank" rel="noopener noreferrer">“names to add”</a>, although that invitation now comes too late to remedy the omission through the artwork’s original selection process. Copy this request, edit it in your own voice, and submit it through the Society’s form.</p>
         </div>
         <div>
           <blockquote class="request-text" data-request-text>{html.escape(campaign["submission_request"])}</blockquote>
