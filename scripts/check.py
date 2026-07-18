@@ -76,7 +76,8 @@ def check_site() -> None:
     single_path = DIST / "hikayat-al-mahjar-single-page.html"
     require(site_path.exists() and single_path.exists(), "HTML outputs are missing")
     site = site_path.read_text(encoding="utf-8")
-    require(site == single_path.read_text(encoding="utf-8"), "single-page HTML differs from index.html")
+    single = single_path.read_text(encoding="utf-8")
+    require(site != single, "single-page book must not duplicate the campaign page")
     require("[[FN:" not in site, "unresolved note marker in HTML")
     require("AI-assisted working translation" in site, "AI translation disclosure missing from HTML")
     require("A neutral academic committee for the sign." in site, "first demand missing")
@@ -125,6 +126,31 @@ def check_site() -> None:
             target = (DIST / href).resolve()
             require(target.is_relative_to(DIST.resolve()), f"local link escapes dist: {href}")
             require(target.exists(), f"broken local link: {href}")
+
+    require("[[FN:" not in single, "unresolved note marker in single-page book")
+    require("AI-assisted working translation" in single, "AI translation disclosure missing from single-page book")
+    require("Complete English working edition" in single, "single-page book lacks its edition identity")
+    require("https://www.hindawi.org/books/97517380/" in single, "Arabic source-edition URL missing from single-page book")
+    require("A neutral academic committee for the sign." not in single, "campaign demand remains in single-page book")
+    require("Add Haddad to the central sculpture." not in single, "monument demand remains in single-page book")
+    require("The sign’s wording makes Haddad’s omission conspicuous." not in single, "sign argument remains in single-page book")
+    require("Send the request to the Washington Street Historical Society." not in single, "campaign action remains in single-page book")
+    require("media/abd-al-masih-haddad.jpg" not in single, "campaign portrait remains in single-page book")
+    require("media/al-qalam-revised-sign.webp" not in single, "campaign sign image remains in single-page book")
+    single_parser = SiteParser()
+    single_parser.feed(single)
+    require(len(single_parser.ids) == len(set(single_parser.ids)), "duplicate ids found in single-page book")
+    require(single_parser.book_sections == 35, f"expected 35 single-page book sections, found {single_parser.book_sections}")
+    require(single_parser.note_refs == 118 and single_parser.notes == 118, "single-page book footnote/reference count must be 118")
+    single_ids = set(single_parser.ids)
+    for href in single_parser.hrefs:
+        if href.startswith("#"):
+            if href != "#":
+                require(href[1:] in single_ids, f"broken single-page fragment link: {href}")
+        elif not re.match(r"^(https?:|mailto:)", href):
+            target = (DIST / href).resolve()
+            require(target.is_relative_to(DIST.resolve()), f"single-page local link escapes dist: {href}")
+            require(target.exists(), f"broken single-page local link: {href}")
 
 
 def check_txt(documents: list[Path]) -> None:
@@ -198,6 +224,7 @@ def check_embed() -> None:
 def check_reproducibility() -> None:
     names = [
         "index.html",
+        "hikayat-al-mahjar-single-page.html",
         "tales-of-the-mahjar.epub",
         "tales-of-the-mahjar-txt.zip",
         "manifest.json",

@@ -355,6 +355,72 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
 '''
 
 
+def build_single_page_book(campaign: dict, documents: list[Document], numbers: dict[str, int], notes: dict[str, str]) -> str:
+    """Build a self-contained, book-first HTML edition without campaign material."""
+    css = (ASSETS / "book.css").read_text(encoding="utf-8")
+    toc = "\n".join(
+        f'<li><a href="#{document.anchor}">{html.escape(document.title)}</a></li>'
+        for document in documents
+    )
+    book = "\n".join(section_html(document, numbers, notes) for document in documents)
+    links = campaign["links"]
+
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="A complete AI-assisted English working translation of ʿAbd al-Masīḥ Ḥaddād’s Tales of the Mahjar, with introduction and critical notes." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1b18'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='42' fill='%23fffaf0'%3EḤ%3C/text%3E%3C/svg%3E" />
+  <title>{html.escape(campaign["book_title"])} — {html.escape(campaign["author"])}</title>
+  <style>\n{css}\n</style>
+</head>
+<body>
+  <a class="skip-link" href="#book">Skip to the book</a>
+  <header class="edition-bar">
+    <a class="edition-name" href="#{documents[0].anchor}">
+      <strong>{html.escape(campaign["book_title"])}</strong>
+      <span>Complete English working edition</span>
+    </a>
+    <nav class="edition-resources" aria-label="Edition resources">
+      <a href="{html.escape(links["source"], quote=True)}" target="_blank" rel="noopener noreferrer">Arabic original</a>
+      <a href="tales-of-the-mahjar.epub" download>EPUB</a>
+      <a href="txt/tales-of-the-mahjar-complete.txt" download>TXT</a>
+    </nav>
+  </header>
+
+  <main class="reading-shell" id="main">
+    <nav class="desktop-contents" aria-labelledby="desktop-contents-title">
+      <h2 id="desktop-contents-title">Contents</h2>
+      <ol>{toc}</ol>
+    </nav>
+
+    <div class="reading-column">
+      <details class="mobile-contents">
+        <summary>Contents · 35 sections</summary>
+        <nav aria-label="Contents"><ol>{toc}</ol></nav>
+      </details>
+
+      <aside class="edition-notice" aria-label="Translation notice">
+        <strong>Edition notice.</strong> {html.escape(campaign["translation_notice"])}
+        <a href="{html.escape(links["source"], quote=True)}" target="_blank" rel="noopener noreferrer">Read the Arabic original.</a>
+      </aside>
+
+      <article class="book" id="book">
+        {book}
+      </article>
+    </div>
+  </main>
+
+  <footer class="edition-footer">
+    <p>ʿAbd al-Masīḥ Ḥaddād, <em>Ḥikāyāt al-Mahjar</em> (New York, 1921). AI-assisted English working edition, 2026.</p>
+  </footer>
+</body>
+</html>
+'''
+
+
 def plain_inline(value: str, numbers: dict[str, int]) -> str:
     value = ITALIC_RE.sub(r"\1", value)
     return NOTE_RE.sub(lambda match: f"[{numbers[match.group(1)]}]", value)
@@ -535,8 +601,9 @@ def main() -> None:
         raise SystemExit("Missing note definitions: " + ", ".join(missing))
 
     site = build_site(campaign, documents, numbers, notes)
+    single_page_book = build_single_page_book(campaign, documents, numbers, notes)
     (DIST / "index.html").write_text(site, encoding="utf-8", newline="\n")
-    (DIST / "hikayat-al-mahjar-single-page.html").write_text(site, encoding="utf-8", newline="\n")
+    (DIST / "hikayat-al-mahjar-single-page.html").write_text(single_page_book, encoding="utf-8", newline="\n")
     write_txt(documents, numbers, notes)
     write_embed(documents, numbers, notes)
     build_txt_archive()

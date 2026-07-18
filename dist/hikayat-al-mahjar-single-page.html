@@ -4,19 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <meta name="description" content="A campaign to add Abd al-Masih Haddad to Al Qalam, with a complete AI-assisted English translation of Tales of the Mahjar." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2311110f'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='42' fill='white'%3EQ%3C/text%3E%3C/svg%3E" />
-  <title>Qalam Campaign: Add ʿAbd al-Masīḥ Ḥaddād</title>
+  <meta name="description" content="A complete AI-assisted English working translation of ʿAbd al-Masīḥ Ḥaddād’s Tales of the Mahjar, with introduction and critical notes." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1b18'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='42' fill='%23fffaf0'%3EḤ%3C/text%3E%3C/svg%3E" />
+  <title>Tales of the Mahjar — ʿAbd al-Masīḥ Ḥaddād</title>
   <style>
 :root {
-  --ink: #11110f;
-  --paper: #fff;
-  --muted: #66645e;
-  --rule: #d9d7d0;
-  --gold: #a97712;
-  --gold-pale: #f4ecd7;
-  --measure: 46rem;
-  --reader-size: 1.16rem;
+  --ink: #1d1b18;
+  --paper: #fffdf8;
+  --paper-deep: #f2eadc;
+  --muted: #676158;
+  --rule: #d7ccbc;
+  --accent: #8b5c18;
+  --measure: 44rem;
 }
 
 * { box-sizing: border-box; }
@@ -25,15 +24,14 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.72;
   text-rendering: optimizeLegibility;
 }
 a { color: inherit; text-underline-offset: .2em; }
-a:hover { color: var(--gold); }
-button, a { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible {
-  outline: 3px solid var(--gold);
+a:hover { color: var(--accent); }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -46,636 +44,300 @@ button:focus-visible, a:focus-visible {
   transform: translateY(-180%);
   background: var(--ink);
   color: #fff;
+  font: 700 .75rem/1.2 Arial, sans-serif;
 }
 .skip-link:focus { transform: none; }
 
-.site-header {
-  position: relative;
+.edition-bar {
+  position: sticky;
   z-index: 20;
-  display: grid;
-  grid-template-columns: 1fr auto;
+  top: 0;
+  display: flex;
+  min-height: 4.75rem;
   align-items: center;
-  gap: 1.5rem;
-  min-height: 5.5rem;
-  padding: 0 clamp(1rem, 4vw, 4.5rem);
+  justify-content: space-between;
+  gap: 2rem;
+  padding: .75rem clamp(1rem, 3.5vw, 3.5rem);
   border-bottom: 1px solid var(--ink);
-  background: rgba(255,255,255,.97);
+  background: rgba(255, 253, 248, .97);
+  backdrop-filter: blur(10px);
 }
-.brand {
-  font-weight: 800;
-  letter-spacing: .04em;
+.edition-name {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
   text-decoration: none;
-  white-space: nowrap;
+  line-height: 1.15;
 }
-.brand span { color: var(--gold); }
-.site-nav { display: flex; gap: 1.5rem; }
-.site-nav a {
-  font-size: .73rem;
-  font-weight: 800;
-  letter-spacing: .13em;
-  text-decoration: none;
+.edition-name strong {
+  font-size: 1.08rem;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+.edition-name span,
+.edition-resources {
+  color: var(--muted);
+  font: 700 .66rem/1.2 Arial, sans-serif;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
-.menu-button {
-  display: none;
-  border: 0;
-  padding: .75rem 0;
-  background: transparent;
-  color: var(--ink);
-  font: 800 .72rem/1 Arial, sans-serif;
+.edition-resources { display: flex; gap: 1.2rem; }
+.edition-resources a { text-decoration: none; }
+
+.reading-shell {
+  display: grid;
+  grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  width: min(100% - 2rem, 80rem);
+  margin-inline: auto;
+  align-items: start;
+}
+.desktop-contents {
+  position: sticky;
+  top: 7rem;
+  max-height: calc(100vh - 9rem);
+  margin: 2.5rem 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.desktop-contents h2 {
+  margin: 0 0 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--ink);
+  font: 700 .7rem/1.2 Arial, sans-serif;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-
-main { overflow: clip; }
-.wrap { width: min(100% - 2rem, 86rem); margin-inline: auto; }
-.section { padding: clamp(4rem, 8vw, 8rem) 0; border-bottom: 1px solid var(--ink); }
-.eyebrow {
-  margin: 0 0 1rem;
-  color: var(--gold);
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
-.display {
-  max-width: 13ch;
+.desktop-contents ol,
+.mobile-contents ol {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(3.4rem, 8vw, 8.7rem);
-  font-weight: 400;
-  letter-spacing: -.055em;
-  /* Leave room for scholarly transliteration marks such as ḥ and Ḥ. */
-  line-height: 1;
-}
-
-.hero {
-  min-height: calc(100vh - 5.5rem);
-  display: grid;
-  align-content: space-between;
-  padding: clamp(3.5rem, 7vw, 7rem) 0 2rem;
-  border-bottom: 1px solid var(--ink);
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(18rem, .65fr);
-  gap: clamp(3rem, 8vw, 8rem);
-  align-items: end;
-}
-.hero-dek {
-  max-width: 28rem;
-  margin: 0 0 .5rem;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.25rem, 2.1vw, 1.7rem);
-  line-height: 1.25;
-}
-.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  border: 1px solid var(--ink);
-  padding: .8rem 1rem;
-  background: var(--ink);
-  color: #fff;
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .11em;
-  text-decoration: none;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.button:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
-.button--quiet { background: transparent; color: var(--ink); }
-.hero-facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: clamp(4rem, 10vh, 8rem);
-  border-top: 1px solid var(--ink);
-}
-.hero-facts span {
-  padding: 1rem .75rem 0 0;
-  font-size: .69rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-.visual-record {
-  padding: clamp(3.5rem, 7vw, 7rem) 0;
-  border-bottom: 1px solid var(--ink);
-}
-.visual-grid {
-  display: grid;
-  grid-template-columns: minmax(11rem, .55fr) minmax(22rem, 1.25fr) minmax(13rem, .7fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: start;
-}
-.media-figure { margin: 0; }
-.media-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--ink);
-  background: #fff;
-}
-.media-figure--portrait img {
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 12%;
-}
-.media-figure figcaption {
-  margin-top: .75rem;
-  color: var(--muted);
-  font-size: .7rem;
-  line-height: 1.45;
-}
-.media-figure figcaption a { color: inherit; }
-.visual-copy .section-title { max-width: 11ch; font-size: clamp(2.5rem, 4.8vw, 5rem); }
-.visual-copy > p:not(.eyebrow):not(.source-note) {
-  max-width: 38rem;
-  margin: 1.5rem 0 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  line-height: 1.5;
-}
-.visual-copy .source-note { margin-left: 0; }
-
-.section-head {
-  display: grid;
-  grid-template-columns: minmax(18rem, .8fr) minmax(20rem, 1.2fr);
-  gap: clamp(2rem, 8vw, 8rem);
-  align-items: start;
-  margin-bottom: clamp(3rem, 7vw, 6rem);
-}
-.section-title {
-  max-width: 13ch;
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.7rem, 5vw, 5.4rem);
-  font-weight: 400;
-  letter-spacing: -.045em;
-  line-height: .95;
-}
-.section-intro {
-  max-width: 39rem;
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  line-height: 1.35;
-}
-
-.demands { border-top: 1px solid var(--ink); }
-.demand {
-  display: grid;
-  grid-template-columns: 5rem minmax(14rem, .8fr) minmax(18rem, 1.2fr);
-  gap: clamp(1rem, 4vw, 4rem);
-  padding: clamp(2rem, 4vw, 4rem) 0;
-  border-bottom: 1px solid var(--rule);
-}
-.demand-number { color: var(--gold); font-weight: 800; }
-.demand h3 {
-  margin: 0;
-  font: 400 clamp(1.7rem, 3vw, 3rem)/1.03 Georgia, serif;
-  letter-spacing: -.035em;
-}
-.demand p { max-width: 44rem; margin: 0; font-size: 1.05rem; }
-
-.process { background: var(--gold-pale); }
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-}
-.process-step { padding: 1.5rem; border-right: 1px solid var(--ink); }
-.process-step:last-child { border-right: 0; }
-.process-step .index { color: var(--gold); font-size: .72rem; font-weight: 800; }
-.process-step h3 { margin: 2.8rem 0 .75rem; font: 400 1.45rem/1.1 Georgia, serif; }
-.process-step p { margin: 0; font-size: .91rem; }
-
-.action-grid {
-  display: grid;
-  grid-template-columns: minmax(18rem, .75fr) minmax(20rem, 1.25fr);
-  gap: clamp(2rem, 8vw, 8rem);
-  align-items: start;
-}
-.request-text {
-  margin: 0;
-  padding: clamp(1.5rem, 3vw, 3rem);
-  border: 1px solid var(--ink);
-  font-family: Georgia, serif;
-  font-size: clamp(1.05rem, 1.6vw, 1.28rem);
-  line-height: 1.55;
-}
-.action-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
-.copy-status { min-height: 1.5em; color: var(--gold); font-size: .8rem; font-weight: 700; }
-
-.evidence-list { border-top: 1px solid var(--ink); }
-.evidence-item {
-  display: grid;
-  grid-template-columns: 4rem 11rem minmax(20rem, 1fr) auto;
-  gap: 1.5rem;
-  align-items: start;
-  padding: 1.65rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.evidence-number { color: var(--gold); font-weight: 800; }
-.evidence-label { font-size: .73rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
-.evidence-item p { max-width: 45rem; margin: 0; }
-.evidence-item a { font-size: .75rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
-.source-note { max-width: 44rem; margin: 1.5rem 0 0 auto; color: var(--muted); font-size: .78rem; }
-
-.downloads { background: var(--ink); color: #fff; }
-.downloads .eyebrow { color: #d4a632; }
-.downloads .section-title { max-width: 10ch; }
-.source-note--on-dark { margin-left: 0; color: #bbb; }
-.source-note--on-dark a { color: #fff; }
-.download-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 4rem;
-  border-top: 1px solid #777;
-}
-.download-link {
-  min-height: 11rem;
-  padding: 1.5rem;
-  border-right: 1px solid #777;
-  text-decoration: none;
-}
-.download-link:last-child { border-right: 0; }
-.download-link small { display: block; color: #bbb; text-transform: uppercase; letter-spacing: .1em; }
-.download-link strong { display: block; margin-top: 3rem; font: 400 1.7rem/1.05 Georgia, serif; }
-
-.reader { padding-bottom: 0; }
-.reader-toolbar {
-  position: sticky;
-  z-index: 10;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 4rem;
-  padding: .6rem clamp(1rem, 4vw, 4.5rem);
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  background: rgba(255,255,255,.98);
-}
-.reader-tools { display: flex; align-items: center; gap: .5rem; }
-.tool-button {
-  min-width: 2.4rem;
-  min-height: 2.4rem;
-  border: 1px solid var(--ink);
-  background: #fff;
-  color: var(--ink);
-  font: 800 .7rem/1 Arial, sans-serif;
-  letter-spacing: .08em;
-  cursor: pointer;
-}
-.tool-button:hover { background: var(--ink); color: #fff; }
-.current-chapter {
-  overflow: hidden;
-  max-width: 55vw;
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.reading-progress { position: absolute; inset: auto 0 -1px; height: 3px; background: transparent; }
-.reading-progress span { display: block; width: 0; height: 100%; background: var(--gold); }
-.reader-prose {
-  width: min(100% - 2rem, var(--measure));
-  margin-inline: auto;
-  padding: clamp(3.5rem, 8vw, 7rem) 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: var(--reader-size);
-  line-height: 1.72;
-}
-.book-section { scroll-margin-top: 5rem; margin-bottom: 7rem; }
-.book-section > h1, .book-section > h2, .book-section > h3 {
-  font-weight: 400;
-  letter-spacing: -.035em;
-  line-height: 1.04;
-}
-.book-section > h1 { margin: 0 0 2.5rem; font-size: clamp(2.5rem, 6vw, 4.8rem); }
-.book-section > h2 { margin: 3rem 0 1.5rem; font-size: 2rem; }
-.book-section > h3 { margin: 2rem 0 1rem; font-size: 1.4rem; }
-.book-section p { margin: 0 0 1.15em; }
-.book-section sup { font-family: Arial, sans-serif; font-size: .62em; font-weight: 800; }
-.book-section sup a { color: var(--gold); text-decoration: none; }
-.section-notes { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--ink); }
-.section-notes h2 { font-size: 1.5rem; }
-.section-notes ol { padding-left: 1.6rem; }
-.section-notes li { margin-bottom: 1rem; color: #3d3b36; font-size: .78em; line-height: 1.55; }
-.note-back { margin-left: .4em; text-decoration: none; }
-.reader-pager {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--ink);
-}
-.reader-pager a { padding: 2rem; font-weight: 800; text-decoration: none; }
-.reader-pager a:last-child { text-align: right; border-left: 1px solid var(--ink); }
-
-dialog {
-  width: min(42rem, calc(100% - 2rem));
-  max-height: calc(100vh - 2rem);
-  border: 1px solid var(--ink);
   padding: 0;
-  background: #fff;
-  color: var(--ink);
+  list-style: none;
 }
-dialog::backdrop { background: rgba(0,0,0,.65); }
-.dialog-head {
-  position: sticky;
-  top: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--ink);
-  background: #fff;
+.desktop-contents li { margin: 0 0 .45rem; }
+.desktop-contents a {
+  display: block;
+  color: var(--muted);
+  font: .78rem/1.35 Arial, sans-serif;
+  text-decoration: none;
 }
-.dialog-head h2 { margin: 0; font: 400 1.6rem/1 Georgia, serif; }
-.toc-list { margin: 0; padding: 1rem 1.25rem 2rem; columns: 2; column-gap: 2.5rem; list-style: none; }
-.toc-list li { break-inside: avoid; margin: 0 0 .55rem; font-size: .9rem; }
+.desktop-contents a:hover { color: var(--accent); }
 
-.site-footer {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2rem;
-  padding: 2.5rem clamp(1rem, 4vw, 4.5rem);
-  background: var(--ink);
-  color: #fff;
-  font-size: .76rem;
+.reading-column {
+  width: min(100%, var(--measure));
+  min-width: 0;
+  padding: 2.5rem 0 6rem;
 }
-.site-footer p { margin: 0; }
-
-@media (max-width: 900px) {
-  .hero-grid, .section-head, .action-grid { grid-template-columns: 1fr; }
-  .hero-grid { align-items: start; }
-  .display { max-width: 10ch; }
-  .demand { grid-template-columns: 3rem 1fr; }
-  .demand p { grid-column: 2; }
-  .process-grid, .download-grid { grid-template-columns: 1fr 1fr; }
-  .process-step:nth-child(2) { border-right: 0; }
-  .process-step:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
-  .download-link:nth-child(2) { border-right: 0; }
-  .download-link:nth-child(-n+2) { border-bottom: 1px solid #777; }
-  .evidence-item { grid-template-columns: 3rem 8rem 1fr; }
-  .evidence-item a { grid-column: 3; }
-  .visual-grid { grid-template-columns: 1fr 1fr; }
-  .visual-copy { grid-column: 1 / -1; grid-row: 2; }
-  .media-figure--sign { grid-column: 2; grid-row: 1; }
+.mobile-contents { display: none; }
+.edition-notice {
+  margin: 0 0 clamp(3.5rem, 8vw, 6rem);
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-deep);
+  color: #4f4a42;
+  font: .88rem/1.55 Arial, sans-serif;
 }
+.edition-notice strong { color: var(--ink); }
+.edition-notice a { font-weight: 700; }
 
-@media (max-width: 680px) {
-  .site-header { min-height: 4.5rem; }
-  .menu-button { display: block; }
-  .site-nav {
-    position: absolute;
-    inset: 100% 0 auto;
-    display: none;
-    flex-direction: column;
-    gap: 0;
-    padding: .5rem 1rem 1rem;
-    border-bottom: 1px solid var(--ink);
+.book-section {
+  scroll-margin-top: 6rem;
+  margin: 0 0 clamp(5rem, 10vw, 8rem);
+}
+.book-section > h1,
+.book-section > h2,
+.book-section > h3 {
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+}
+.book-section > h1 {
+  margin: 0 0 2.5rem;
+  font-size: clamp(2.8rem, 7vw, 5.1rem);
+}
+.book-section > h2 { margin: 3rem 0 1.5rem; font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.book-section > h3 { margin: 2rem 0 1rem; font-size: 1.35rem; }
+.book-section p { margin: 0 0 1.15em; font-size: 1.08rem; }
+.book-section sup { font: 800 .64em/1 Arial, sans-serif; }
+.book-section sup a { color: var(--accent); text-decoration: none; }
+.section-notes {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+.section-notes h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.section-notes ol { padding-left: 1.6rem; }
+.section-notes li {
+  margin-bottom: 1rem;
+  color: #4f4a42;
+  font: .84rem/1.55 Arial, sans-serif;
+}
+.note-back { margin-left: .35em; text-decoration: none; }
+
+.edition-footer {
+  padding: 2rem clamp(1rem, 3.5vw, 3.5rem);
+  border-top: 1px solid var(--ink);
+  background: var(--paper-deep);
+  color: var(--muted);
+  font-size: .8rem;
+}
+.edition-footer p { max-width: 70rem; margin: 0 auto; }
+
+@media (max-width: 760px) {
+  .edition-bar { position: relative; min-height: 4rem; gap: 1rem; }
+  .edition-name { display: block; }
+  .edition-name span { display: none; }
+  .edition-resources { gap: .8rem; font-size: .61rem; }
+  .reading-shell { display: block; width: min(100% - 2rem, var(--measure)); }
+  .desktop-contents { display: none; }
+  .reading-column { padding-top: 1rem; }
+  .mobile-contents {
+    display: block;
+    margin: 0 0 1rem;
+    border: 1px solid var(--rule);
     background: #fff;
+    font-family: Arial, sans-serif;
   }
-  .site-nav[data-open="true"] { display: flex; }
-  .site-nav a { padding: .85rem 0; border-bottom: 1px solid var(--rule); }
-  .hero { min-height: auto; padding-top: 3rem; }
-  .hero-facts { grid-template-columns: 1fr; }
-  .hero-facts span { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
-  .display { font-size: clamp(3.2rem, 18vw, 5.3rem); }
-  .section { padding: 4rem 0; }
-  .demand { grid-template-columns: 2.4rem 1fr; }
-  .process-grid, .download-grid { grid-template-columns: 1fr; }
-  .process-step, .process-step:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--ink); }
-  .process-step:last-child { border-bottom: 0; }
-  .download-link, .download-link:nth-child(2) { border-right: 0; border-bottom: 1px solid #777; }
-  .download-link:last-child { border-bottom: 0; }
-  .evidence-item { grid-template-columns: 2.2rem 1fr; gap: .75rem 1rem; }
-  .evidence-item p, .evidence-item a { grid-column: 2; }
-  .reader-toolbar { top: 0; }
-  .reader-tools .label { display: none; }
-  .current-chapter { max-width: 42vw; }
-  .toc-list { columns: 1; }
-  .reader-pager { grid-template-columns: 1fr; }
-  .reader-pager a:last-child { border-top: 1px solid var(--ink); border-left: 0; }
-  .site-footer { grid-template-columns: 1fr; }
-  .visual-grid { grid-template-columns: 1fr; }
-  .visual-copy, .media-figure--sign { grid-column: auto; grid-row: auto; }
-  .media-figure { max-width: 22rem; }
-  .visual-copy { max-width: none; }
+  .mobile-contents summary {
+    padding: .85rem 1rem;
+    cursor: pointer;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .mobile-contents nav { max-height: 65vh; overflow-y: auto; border-top: 1px solid var(--rule); }
+  .mobile-contents li + li { border-top: 1px solid var(--rule); }
+  .mobile-contents a { display: block; padding: .65rem 1rem; font-size: .82rem; text-decoration: none; }
+  .edition-notice { margin-bottom: 3.5rem; }
+  .book-section > h1 { font-size: clamp(2.65rem, 14vw, 4.2rem); }
+}
+
+@media (max-width: 440px) {
+  .edition-resources a:nth-child(2),
+  .edition-resources a:nth-child(3) { display: none; }
+  .book-section p { font-size: 1.03rem; }
 }
 
 @media print {
-  .site-header, .hero, #campaign, #process, #action, #evidence, #downloads,
-  .reader-toolbar, .reader-pager, .site-footer, dialog { display: none !important; }
-  .reader { border: 0; }
-  .reader-prose { width: auto; max-width: none; padding: 0; font-size: 11pt; }
+  .skip-link, .edition-bar, .desktop-contents, .mobile-contents, .edition-footer { display: none !important; }
+  .reading-shell { display: block; width: auto; }
+  .reading-column { width: auto; padding: 0; }
+  .edition-notice { border: 0; padding: 0 0 2rem; background: transparent; }
   .book-section { break-before: page; margin: 0; }
+  .book-section:first-child { break-before: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
 </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Washington Street Advocacy Group Qalam campaign">▐ WSAG <span>/ QALAM</span> ▌</a>
-    <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="site-navigation">Menu</button>
-    <nav class="site-nav" id="site-navigation" data-navigation data-open="false" aria-label="Primary navigation">
-      <a href="#campaign">The campaign</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#downloads">Download</a>
-      <a href="#read">Read</a>
+  <a class="skip-link" href="#book">Skip to the book</a>
+  <header class="edition-bar">
+    <a class="edition-name" href="#book-front-matter">
+      <strong>Tales of the Mahjar</strong>
+      <span>Complete English working edition</span>
+    </a>
+    <nav class="edition-resources" aria-label="Edition resources">
+      <a href="https://www.hindawi.org/books/97517380/" target="_blank" rel="noopener noreferrer">Arabic original</a>
+      <a href="tales-of-the-mahjar.epub" download>EPUB</a>
+      <a href="txt/tales-of-the-mahjar-complete.txt" download>TXT</a>
     </nav>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Al Qalam · Public history campaign</p>
-          <h1 class="display">Put ʿAbd al-Masīḥ Ḥaddād back in the record.</h1>
-        </div>
-        <div>
-          <p class="hero-dek">A complete English translation of Tales of the Mahjar—and the documentary case for adding its author to the Al Qalam monument.</p>
-          <div class="hero-actions">
-            <a class="button" href="#campaign">See the two demands</a>
-            <a class="button button--quiet" href="#read">Read the book</a>
-            <a class="button button--quiet" href="https://www.hindawi.org/books/97517380/" target="_blank" rel="noopener noreferrer">Read the Arabic original</a>
-          </div>
-        </div>
-      </div>
-      <div class="wrap hero-facts"><span>Founding member</span><span>Editor of al-Sāʾiḥ</span><span>Omitted from Al Qalam</span></div>
-    </section>
+  <main class="reading-shell" id="main">
+    <nav class="desktop-contents" aria-labelledby="desktop-contents-title">
+      <h2 id="desktop-contents-title">Contents</h2>
+      <ol><li><a href="#book-front-matter">Tales of the Mahjar</a></li>
+<li><a href="#book-preface">Preface</a></li>
+<li><a href="#book-the-autocrat">1. The Autocrat</a></li>
+<li><a href="#book-in-the-house-of-the-dead">2. In the House of the Dead</a></li>
+<li><a href="#book-the-pessimist">3. The Pessimist</a></li>
+<li><a href="#book-simaan-the-votary">4. Simʿān the Votary</a></li>
+<li><a href="#book-clotheslines">5. Clotheslines</a></li>
+<li><a href="#book-nothing-to-it">6. Nothing to It</a></li>
+<li><a href="#book-money-talks">7. Money Talks</a></li>
+<li><a href="#book-buried-alive">8. Buried Alive</a></li>
+<li><a href="#book-our-tares-not-their-wheat">9. Our Tares, Not Their Wheat</a></li>
+<li><a href="#book-the-long-bearded-man">10. The Long-Bearded Man</a></li>
+<li><a href="#book-a-son-of-the-age">11. A Son of the Age</a></li>
+<li><a href="#book-khunfushar-in-america">12. Khunfushār in America</a></li>
+<li><a href="#book-we-have-learning-fools-have-money">13. We Have Learning; Fools Have Money</a></li>
+<li><a href="#book-everyones-acquaintance">14. Everyone’s Acquaintance</a></li>
+<li><a href="#book-the-shortest-way">15. The Shortest Way</a></li>
+<li><a href="#book-the-two-legalists">16. The Two Legalists</a></li>
+<li><a href="#book-the-beys-misery">17. The Bey’s Misery</a></li>
+<li><a href="#book-a-son-out-of-his-time">18. A Son Out of His Time</a></li>
+<li><a href="#book-from-the-beginning-of-the-road">19. From the Beginning of the Road</a></li>
+<li><a href="#book-the-statue-of-liberty">20. The Statue of Liberty</a></li>
+<li><a href="#book-from-the-bear-into-the-pit">21. From the Bear into the Pit</a></li>
+<li><a href="#book-as-we-have-become-so-shall-you">22. As We Have Become, So Shall You</a></li>
+<li><a href="#book-faith-in-humanity">23. Faith in Humanity</a></li>
+<li><a href="#book-american-civilization">24. American Civilization</a></li>
+<li><a href="#book-tales-of-romance">25. Tales of Romance</a></li>
+<li><a href="#book-no-difference-between-the-two">26. No Difference Between the Two</a></li>
+<li><a href="#book-may-god-bless-him-and-keep-him-away">27. May God Bless Him—and Keep Him Away</a></li>
+<li><a href="#book-natures-servant">28. Nature’s Servant</a></li>
+<li><a href="#book-hope-and-pain">29. Hope and Pain</a></li>
+<li><a href="#book-the-school-of-exile">30. The School of Exile</a></li>
+<li><a href="#book-in-second-class">31. In Second Class</a></li>
+<li><a href="#book-by-the-sweat-of-your-brow">32. By the Sweat of Your Brow</a></li>
+<li><a href="#book-bibliography">Bibliography</a></li></ol>
+    </nav>
 
-    <section class="visual-record" aria-labelledby="visual-record-title">
-      <div class="wrap visual-grid">
-        <figure class="media-figure media-figure--portrait">
-          <a href="https://www.safahat.org/contributors/63616315/" target="_blank" rel="noopener noreferrer"><img src="media/abd-al-masih-haddad.jpg" width="166" height="222" alt="Portrait of ʿAbd al-Masīḥ Ḥaddād in a suit and tie" loading="eager" decoding="async" /></a>
-          <figcaption>ʿAbd al-Masīḥ Ḥaddād, in a portrait reproduced by Safahat/Hindawi. <a href="https://www.safahat.org/contributors/63616315/" target="_blank" rel="noopener noreferrer">Source.</a></figcaption>
-        </figure>
-        <div class="visual-copy">
-          <p class="eyebrow">What the sign implies</p>
-          <h2 class="section-title" id="visual-record-title">The sign’s wording makes Haddad’s omission conspicuous.</h2>
-          <p>The revised sign introduces its selective roster with “Among these writers whose work is reflected in this artwork are …” It names Nadra Haddad and eight other writers and assigns them to Lebanon or Syria, but leaves out ʿAbd al-Masīḥ Ḥaddād. Haddad was born in Homs, then part of Ottoman Syria and now in present-day Syria, so his omission is conspicuous even within the sign’s own present-day national framework. Those attributions are themselves consequential and contestable interpretive choices. By sharpening national distinctions among selected writers while omitting a co-founder altogether, the revision compounds rather than resolves the problem in the historical record.</p>
-          <p>The next paragraph says the Pen League was “formed first in 1916 and reconstituted in 1920,” yet does not name the co-founder linked to that first formation. By acknowledging the 1916 formation without naming one of the two people responsible for it, the sign’s wording can read as a slight to Haddad’s foundational role—even if no slight was intended.</p>
-          <p class="source-note"><a href="downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf">Read the complete original-and-revised sign comparison.</a></p>
-        </div>
-        <figure class="media-figure media-figure--sign">
-          <a href="downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf"><img src="media/al-qalam-revised-sign.webp" width="1170" height="1765" alt="The revised Al Qalam historical sign at Elizabeth H. Berger Plaza" loading="eager" decoding="async" /></a>
-          <figcaption>The revised Al Qalam sign, reproduced as documentary evidence from the Community Board 1 presentation, July 2026.</figcaption>
-        </figure>
-      </div>
-    </section>
+    <div class="reading-column">
+      <details class="mobile-contents">
+        <summary>Contents · 35 sections</summary>
+        <nav aria-label="Contents"><ol><li><a href="#book-front-matter">Tales of the Mahjar</a></li>
+<li><a href="#book-preface">Preface</a></li>
+<li><a href="#book-the-autocrat">1. The Autocrat</a></li>
+<li><a href="#book-in-the-house-of-the-dead">2. In the House of the Dead</a></li>
+<li><a href="#book-the-pessimist">3. The Pessimist</a></li>
+<li><a href="#book-simaan-the-votary">4. Simʿān the Votary</a></li>
+<li><a href="#book-clotheslines">5. Clotheslines</a></li>
+<li><a href="#book-nothing-to-it">6. Nothing to It</a></li>
+<li><a href="#book-money-talks">7. Money Talks</a></li>
+<li><a href="#book-buried-alive">8. Buried Alive</a></li>
+<li><a href="#book-our-tares-not-their-wheat">9. Our Tares, Not Their Wheat</a></li>
+<li><a href="#book-the-long-bearded-man">10. The Long-Bearded Man</a></li>
+<li><a href="#book-a-son-of-the-age">11. A Son of the Age</a></li>
+<li><a href="#book-khunfushar-in-america">12. Khunfushār in America</a></li>
+<li><a href="#book-we-have-learning-fools-have-money">13. We Have Learning; Fools Have Money</a></li>
+<li><a href="#book-everyones-acquaintance">14. Everyone’s Acquaintance</a></li>
+<li><a href="#book-the-shortest-way">15. The Shortest Way</a></li>
+<li><a href="#book-the-two-legalists">16. The Two Legalists</a></li>
+<li><a href="#book-the-beys-misery">17. The Bey’s Misery</a></li>
+<li><a href="#book-a-son-out-of-his-time">18. A Son Out of His Time</a></li>
+<li><a href="#book-from-the-beginning-of-the-road">19. From the Beginning of the Road</a></li>
+<li><a href="#book-the-statue-of-liberty">20. The Statue of Liberty</a></li>
+<li><a href="#book-from-the-bear-into-the-pit">21. From the Bear into the Pit</a></li>
+<li><a href="#book-as-we-have-become-so-shall-you">22. As We Have Become, So Shall You</a></li>
+<li><a href="#book-faith-in-humanity">23. Faith in Humanity</a></li>
+<li><a href="#book-american-civilization">24. American Civilization</a></li>
+<li><a href="#book-tales-of-romance">25. Tales of Romance</a></li>
+<li><a href="#book-no-difference-between-the-two">26. No Difference Between the Two</a></li>
+<li><a href="#book-may-god-bless-him-and-keep-him-away">27. May God Bless Him—and Keep Him Away</a></li>
+<li><a href="#book-natures-servant">28. Nature’s Servant</a></li>
+<li><a href="#book-hope-and-pain">29. Hope and Pain</a></li>
+<li><a href="#book-the-school-of-exile">30. The School of Exile</a></li>
+<li><a href="#book-in-second-class">31. In Second Class</a></li>
+<li><a href="#book-by-the-sweat-of-your-brow">32. By the Sweat of Your Brow</a></li>
+<li><a href="#book-bibliography">Bibliography</a></li></ol></nav>
+      </details>
 
-    <section class="section" id="campaign">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">The campaign</p><h2 class="section-title">Two demands. One accurate public record.</h2></div>
-          <p class="section-intro">Al Qalam should tell the history of New York’s first Arabic-speaking literary community through a transparent scholarly process—and represent a writer central to that history.</p>
-        </div>
-        <div class="demands"><article class="demand">
-          <div class="demand-number">01</div>
-          <h3>A neutral academic committee for the sign.</h3>
-          <p>An independently administered committee of scholars of mahjar literature, migration, and public history should review the interpretive sign, including the questions raised by ʿAbd al-Masīḥ Ḥaddād’s omission, and recommend an accurate, balanced account of the community’s Ottoman Syrian, Lebanese, Syrian, Palestinian, Arab, and American contexts. The Washington Street Historical Society may participate and provide records, while the committee delivers its recommendations to NYC Parks.</p>
-        </article>
-<article class="demand">
-          <div class="demand-number">02</div>
-          <h3>Add Haddad to the central sculpture.</h3>
-          <p>Add Haddad’s name in English and Arabic to Al Qalam’s permanent central roster, following the treatment of the other writers. The roster need not correspond one-for-one with the authors whose quotations appear on the benches: even if that alignment was an original premise, the sculpture’s list has an independent commemorative purpose. Every monument requires a reasonable limit, but excluding a Pen League co-founder of Haddad’s significance is historically indefensible, particularly when the sculpture has ample space for additional names. The same transparent scholarly process could reasonably recommend three other Pen League members as well.</p>
-        </article></div>
-        <div class="section-head" style="margin: clamp(4rem,8vw,8rem) 0 0">
-          <div><p class="eyebrow">Why the translation matters</p><h2 class="section-title">A missing translation can produce a missing author.</h2></div>
-          <div><p class="section-intro">Haddad’s absence may have been easier to sustain because one of his major works was not available to English-language readers. That is a possibility, not a documented explanation for the monument’s choices. This edition removes that access barrier: the preface and all thirty-two stories can now be read, searched, downloaded, and evaluated.</p><p class="source-note">This is an AI-assisted working translation prepared from the Arabic text and supplied with editorial notes. AI translation is not perfect, and this edition does not claim the authority of a peer-reviewed critical edition. Readers are invited to report corrections; substantive revisions will be documented in the repository.</p></div>
-        </div>
-      </div>
-    </section>
+      <aside class="edition-notice" aria-label="Translation notice">
+        <strong>Edition notice.</strong> This is an AI-assisted working translation prepared from the Arabic text and supplied with editorial notes. AI translation is not perfect, and this edition does not claim the authority of a peer-reviewed critical edition. Readers are invited to report corrections; substantive revisions will be documented in the repository.
+        <a href="https://www.hindawi.org/books/97517380/" target="_blank" rel="noopener noreferrer">Read the Arabic original.</a>
+      </aside>
 
-    <section class="section process" id="process">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">A standard for review</p><h2 class="section-title">Neutrality must be designed into the process.</h2></div>
-          <p class="section-intro">The Community Board 1 briefing proposes a practical path: no single government, institution, or constituency should control the historical wording.</p>
-        </div>
-        <div class="process-grid"><article class="process-step">
-          <div class="index">01</div>
-          <h3>Convene independently</h3>
-          <p>Include scholars of the Ottoman Levant, Arab American migration, New York immigration, and mahjar literature, with Lebanese, Syrian, and Palestinian expertise. The Washington Street Historical Society may participate and provide records.</p>
-        </article>
-<article class="process-step">
-          <div class="index">02</div>
-          <h3>Document the record</h3>
-          <p>Publish the source memorandum behind every demographic number, institutional name, historical label, and writer attribution.</p>
-        </article>
-<article class="process-step">
-          <div class="index">03</div>
-          <h3>Draft for visitors</h3>
-          <p>Distinguish period labels from present-day countries, date all geographic claims, and explain the historical context of Little Syria.</p>
-        </article>
-<article class="process-step">
-          <div class="index">04</div>
-          <h3>Review in public</h3>
-          <p>Treat the July 2026 wording as interim, release the proposed draft publicly, consult the Washington Street Historical Society and Community Board 1, and deliver the committee’s recommendations to NYC Parks before final fabrication.</p>
-        </article></div>
-      </div>
-    </section>
-
-    <section class="section" id="action">
-      <div class="wrap action-grid">
-        <div>
-          <p class="eyebrow">Add your voice</p>
-          <h2 class="section-title">Send the request to the Washington Street Historical Society.</h2>
-          <p>Copy this request, edit it in your own voice, and email it to the Society through its general contact address.</p>
-        </div>
-        <div>
-          <blockquote class="request-text" data-request-text>To the Washington Street Historical Society: I support a complete and credible Al Qalam monument. Please support and participate in an independently administered neutral academic committee of scholars of mahjar literature, migration, and public history to review the interpretive sign, including the questions raised by ʿAbd al-Masīḥ Ḥaddād’s omission, and recommend an accurate, balanced account of the community’s overlapping historical identities. The committee should deliver its recommendations to NYC Parks. Please also support adding Haddad’s name in English and Arabic to the central Al Qalam sculpture, following the treatment of the other writers. Its central roster need not match the bench-quotation authors exactly, and the same transparent scholarly process should consider three other Pen League members. Haddad was a founding member of al-Rābiṭa al-Qalamiyya, the editor of al-Sāʾiḥ, and the author of the 1921 collection Ḥikāyāt al-Mahjar. The scholarly, archival, and textual evidence is collected in this site.</blockquote>
-          <div class="action-buttons">
-            <button class="button" type="button" data-copy-request>Copy the request</button>
-            <a class="button button--quiet" href="mailto:wshsnyc@gmail.com?subject=Al%20Qalam%20Monument">Email the Society</a>
-          </div>
-          <p class="copy-status" data-copy-status aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="evidence">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">The record</p><h2 class="section-title">Evidence readers can inspect.</h2></div>
-          <p class="section-intro">Scholarship, museum documentation, the monument’s current guide, the source book, and the documents prepared for Community Board 1 are linked directly.</p>
-        </div>
-        <div class="evidence-list"><article class="evidence-item">
-          <div class="evidence-number">01</div>
-          <div class="evidence-label">Scholarship</div>
-          <p>Mashriq &amp; Mahjar identifies Haddad as a founding member of al-Rābiṭa al-Qalamiyya and describes Ḥikāyāt al-Mahjar as a unique contribution to mahjar literature.</p>
-          <a href="https://lebanesestudies.ojs.chass.ncsu.edu/index.php/mashriq/article/view/247" target="_blank" rel="noopener noreferrer">Read the peer-reviewed article</a>
-        </article>
-<article class="evidence-item">
-          <div class="evidence-number">02</div>
-          <div class="evidence-label">The monument</div>
-          <p>The Washington Street Historical Society’s current Al Qalam guide names other writers but omits Haddad.</p>
-          <a href="https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park" target="_blank" rel="noopener noreferrer">Review the Society’s current Al Qalam guide</a>
-        </article>
-<article class="evidence-item">
-          <div class="evidence-number">03</div>
-          <div class="evidence-label">The book</div>
-          <p>This repository makes Haddad’s preface and all thirty-two stories available in English, with critical notes and reproducible TXT, EPUB, and HTML editions.</p>
-          <a href="https://www.hindawi.org/books/97517380/" target="_blank" rel="noopener noreferrer">Read the source edition</a>
-        </article>
-<article class="evidence-item">
-          <div class="evidence-number">04</div>
-          <div class="evidence-label">The sign text</div>
-          <p>A paragraph-by-paragraph document marks wording removed from the original historical sign and wording added in the July 2026 replacement.</p>
-          <a href="downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf">Download the sign-text comparison</a>
-        </article>
-<article class="evidence-item">
-          <div class="evidence-number">05</div>
-          <div class="evidence-label">Community Board 1 briefing</div>
-          <p>Todd Fine’s July 2026 briefing documents the sign revision, Haddad’s omission, and a proposed independent public-history review for Community Board 1.</p>
-          <a href="downloads/Al_Qalam_Sign_CB1_Presentation_Todd_Fine.pptx">Download the Community Board 1 presentation</a>
-        </article></div>
-        <p class="source-note">Linked institutions are cited as sources; citation does not imply endorsement of this campaign. The presentation and sign comparison document the campaign’s analysis and are not substitutes for independent peer review.</p>
-      </div>
-    </section>
-
-    <section class="section downloads" id="downloads">
-      <div class="wrap">
-        <p class="eyebrow">Open edition</p>
-        <h2 class="section-title">Take the text with you.</h2>
-        <p class="source-note source-note--on-dark">The original Arabic text is available in the <a href="https://www.hindawi.org/books/97517380/" target="_blank" rel="noopener noreferrer">Hindawi Foundation digital edition</a>.</p>
-        <div class="download-grid">
-          <a class="download-link" href="txt/tales-of-the-mahjar-complete.txt" download><small>UTF-8 · TXT</small><strong>Complete text</strong></a>
-          <a class="download-link" href="tales-of-the-mahjar-txt.zip" download><small>ZIP · 35 sections + complete</small><strong>Chapter TXT archive</strong></a>
-          <a class="download-link" href="tales-of-the-mahjar.epub" download><small>EPUB 3</small><strong>E-reader edition</strong></a>
-          <a class="download-link" href="hikayat-al-mahjar-single-page.html" download><small>Self-contained HTML</small><strong>Single-page edition</strong></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="reader" id="read">
-      <div class="reader-toolbar" aria-label="Reader controls">
-        <button class="tool-button label" type="button" data-open-contents>Contents</button>
-        <div class="current-chapter" data-current-chapter>Tales of the Mahjar</div>
-        <div class="reader-tools" aria-label="Text size">
-          <button class="tool-button" type="button" data-font-smaller aria-label="Decrease text size">A−</button>
-          <button class="tool-button" type="button" data-font-larger aria-label="Increase text size">A+</button>
-        </div>
-        <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
-      </div>
-      <div class="reader-prose">
-        <aside class="request-text" aria-label="Translation notice"><strong>Edition notice.</strong> This is an AI-assisted working translation prepared from the Arabic text and supplied with editorial notes. AI translation is not perfect, and this edition does not claim the authority of a peer-reviewed critical edition. Readers are invited to report corrections; substantive revisions will be documented in the repository. <a href="https://www.hindawi.org/books/97517380/" target="_blank" rel="noopener noreferrer">Read the Arabic original.</a></aside>
+      <article class="book" id="book">
         <section class="book-section" id="book-front-matter" data-title="Tales of the Mahjar">
 <h1>Tales of the Mahjar</h1>
 <h2>Ḥikāyāt al-Mahjar</h2>
@@ -1822,175 +1484,12 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
 <p>Naff, Alixa. <em>Becoming American: The Early Arab Immigrant Experience</em>. Carbondale: Southern Illinois University Press, 1985.</p>
 <p>Smith, Benjamin. “Transitional Portraits: Syrian Immigrants of the North American Mahjar in ʿAbd al-Masih Haddad’s Prose.” <em>Mashriq &amp; Mahjar</em> 7, no. 1 (2020): 27–53. https://doi.org/10.24847/77i2020.247.</p>
 </section>
-      </div>
-      <nav class="reader-pager" aria-label="Chapter navigation">
-        <a href="#" data-previous-chapter hidden></a>
-        <a href="#book-preface" data-next-chapter>Preface →</a>
-      </nav>
-    </section>
+      </article>
+    </div>
   </main>
 
-  <dialog id="reader-contents" aria-labelledby="contents-title">
-    <div class="dialog-head"><h2 id="contents-title">Contents</h2><button class="tool-button" type="button" data-close-contents aria-label="Close contents">×</button></div>
-    <ul class="toc-list"><li><a href="#book-front-matter">Tales of the Mahjar</a></li>
-<li><a href="#book-preface">Preface</a></li>
-<li><a href="#book-the-autocrat">1. The Autocrat</a></li>
-<li><a href="#book-in-the-house-of-the-dead">2. In the House of the Dead</a></li>
-<li><a href="#book-the-pessimist">3. The Pessimist</a></li>
-<li><a href="#book-simaan-the-votary">4. Simʿān the Votary</a></li>
-<li><a href="#book-clotheslines">5. Clotheslines</a></li>
-<li><a href="#book-nothing-to-it">6. Nothing to It</a></li>
-<li><a href="#book-money-talks">7. Money Talks</a></li>
-<li><a href="#book-buried-alive">8. Buried Alive</a></li>
-<li><a href="#book-our-tares-not-their-wheat">9. Our Tares, Not Their Wheat</a></li>
-<li><a href="#book-the-long-bearded-man">10. The Long-Bearded Man</a></li>
-<li><a href="#book-a-son-of-the-age">11. A Son of the Age</a></li>
-<li><a href="#book-khunfushar-in-america">12. Khunfushār in America</a></li>
-<li><a href="#book-we-have-learning-fools-have-money">13. We Have Learning; Fools Have Money</a></li>
-<li><a href="#book-everyones-acquaintance">14. Everyone’s Acquaintance</a></li>
-<li><a href="#book-the-shortest-way">15. The Shortest Way</a></li>
-<li><a href="#book-the-two-legalists">16. The Two Legalists</a></li>
-<li><a href="#book-the-beys-misery">17. The Bey’s Misery</a></li>
-<li><a href="#book-a-son-out-of-his-time">18. A Son Out of His Time</a></li>
-<li><a href="#book-from-the-beginning-of-the-road">19. From the Beginning of the Road</a></li>
-<li><a href="#book-the-statue-of-liberty">20. The Statue of Liberty</a></li>
-<li><a href="#book-from-the-bear-into-the-pit">21. From the Bear into the Pit</a></li>
-<li><a href="#book-as-we-have-become-so-shall-you">22. As We Have Become, So Shall You</a></li>
-<li><a href="#book-faith-in-humanity">23. Faith in Humanity</a></li>
-<li><a href="#book-american-civilization">24. American Civilization</a></li>
-<li><a href="#book-tales-of-romance">25. Tales of Romance</a></li>
-<li><a href="#book-no-difference-between-the-two">26. No Difference Between the Two</a></li>
-<li><a href="#book-may-god-bless-him-and-keep-him-away">27. May God Bless Him—and Keep Him Away</a></li>
-<li><a href="#book-natures-servant">28. Nature’s Servant</a></li>
-<li><a href="#book-hope-and-pain">29. Hope and Pain</a></li>
-<li><a href="#book-the-school-of-exile">30. The School of Exile</a></li>
-<li><a href="#book-in-second-class">31. In Second Class</a></li>
-<li><a href="#book-by-the-sweat-of-your-brow">32. By the Sweat of Your Brow</a></li>
-<li><a href="#book-bibliography">Bibliography</a></li></ul>
-  </dialog>
-
-  <footer class="site-footer">
+  <footer class="edition-footer">
     <p>ʿAbd al-Masīḥ Ḥaddād, <em>Ḥikāyāt al-Mahjar</em> (New York, 1921). AI-assisted English working edition, 2026.</p>
-    <p><a href="https://washingtonstreet.group/" target="_blank" rel="noopener noreferrer">washingtonstreet.group</a></p>
   </footer>
-  <script>
-(function () {
-  "use strict";
-
-  const menuButton = document.querySelector("[data-menu-button]");
-  const navigation = document.querySelector("[data-navigation]");
-  if (menuButton && navigation) {
-    menuButton.addEventListener("click", function () {
-      const open = navigation.dataset.open !== "true";
-      navigation.dataset.open = String(open);
-      menuButton.setAttribute("aria-expanded", String(open));
-    });
-    navigation.addEventListener("click", function (event) {
-      if (event.target.closest("a")) {
-        navigation.dataset.open = "false";
-        menuButton.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
-  const requestText = document.querySelector("[data-request-text]");
-  const copyButton = document.querySelector("[data-copy-request]");
-  const copyStatus = document.querySelector("[data-copy-status]");
-  if (requestText && copyButton) {
-    copyButton.addEventListener("click", async function () {
-      try {
-        await navigator.clipboard.writeText(requestText.textContent.trim());
-        copyStatus.textContent = "Request copied to your clipboard.";
-      } catch (_error) {
-        const range = document.createRange();
-        range.selectNodeContents(requestText);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        copyStatus.textContent = "Request selected. Copy it from your browser.";
-      }
-    });
-  }
-
-  const contentsDialog = document.querySelector("#reader-contents");
-  const openContents = document.querySelector("[data-open-contents]");
-  const closeContents = document.querySelector("[data-close-contents]");
-  if (contentsDialog && openContents && closeContents) {
-    openContents.addEventListener("click", function () { contentsDialog.showModal(); });
-    closeContents.addEventListener("click", function () { contentsDialog.close(); });
-    contentsDialog.addEventListener("click", function (event) {
-      if (event.target.closest("a")) contentsDialog.close();
-    });
-  }
-
-  const root = document.documentElement;
-  let readerSize = Number(localStorage.getItem("haddad-reader-size") || "1.16");
-  const setReaderSize = function (size) {
-    readerSize = Math.min(1.55, Math.max(.92, size));
-    root.style.setProperty("--reader-size", readerSize.toFixed(2) + "rem");
-    localStorage.setItem("haddad-reader-size", readerSize.toFixed(2));
-  };
-  setReaderSize(readerSize);
-  const resizeReader = function (difference) {
-    updateReader();
-    const anchor = sections[activeIndex];
-    setReaderSize(readerSize + difference);
-    window.requestAnimationFrame(function () { anchor?.scrollIntoView(); });
-  };
-  document.querySelector("[data-font-smaller]")?.addEventListener("click", function () { resizeReader(-.08); });
-  document.querySelector("[data-font-larger]")?.addEventListener("click", function () { resizeReader(.08); });
-
-  const sections = Array.from(document.querySelectorAll(".book-section"));
-  const currentChapter = document.querySelector("[data-current-chapter]");
-  const previousLink = document.querySelector("[data-previous-chapter]");
-  const nextLink = document.querySelector("[data-next-chapter]");
-  const progress = document.querySelector("[data-reading-progress]");
-  let activeIndex = 0;
-
-  const updateReader = function () {
-    if (!sections.length) return;
-    const marker = window.scrollY + window.innerHeight * .35;
-    for (let index = sections.length - 1; index >= 0; index -= 1) {
-      if (sections[index].offsetTop <= marker) {
-        activeIndex = index;
-        break;
-      }
-    }
-    const section = sections[activeIndex];
-    currentChapter.textContent = section.dataset.title;
-    if (activeIndex > 0) {
-      previousLink.hidden = false;
-      previousLink.href = "#" + sections[activeIndex - 1].id;
-      previousLink.textContent = "← " + sections[activeIndex - 1].dataset.title;
-    } else {
-      previousLink.hidden = true;
-    }
-    if (activeIndex < sections.length - 1) {
-      nextLink.hidden = false;
-      nextLink.href = "#" + sections[activeIndex + 1].id;
-      nextLink.textContent = sections[activeIndex + 1].dataset.title + " →";
-    } else {
-      nextLink.hidden = true;
-    }
-    const reader = document.querySelector("#read");
-    const distance = Math.max(1, reader.scrollHeight - window.innerHeight);
-    const amount = Math.min(1, Math.max(0, (window.scrollY - reader.offsetTop) / distance));
-    progress.style.width = (amount * 100).toFixed(2) + "%";
-  };
-
-  let ticking = false;
-  window.addEventListener("scroll", function () {
-    if (!ticking) {
-      window.requestAnimationFrame(function () {
-        updateReader();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-  updateReader();
-})();
-
-</script>
 </body>
 </html>
