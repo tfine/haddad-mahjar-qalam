@@ -96,6 +96,8 @@ def check_site() -> None:
     require("compounds rather than resolves the problem" in site, "relationship between the sign change and Haddad’s omission is missing")
     require("independently administered" in site, "committee independence is not explicit")
     require("deliver its recommendations to NYC Parks" in site, "NYC Parks is not designated to receive the committee recommendations")
+    require("consult the Washington Street Historical Society and Community Board 1" in site, "WSHS and Community Board 1 are not included through consultation")
+    require("with copies to" not in site, "WSHS is still treated as a copied recipient")
     require("Department of Cultural Affairs" not in site, "Cultural Affairs is incorrectly assigned a role in the sign review")
     require("Please convene a neutral academic committee" not in site, "the Society is still presumed to administer the committee")
     require("should not be presumed to administer or control" not in site, "campaign unnecessarily excludes the Society from committee administration")
