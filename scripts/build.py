@@ -281,13 +281,13 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
         <div>
           <p class="eyebrow">Add your voice</p>
           <h2 class="section-title">Send the request to the Washington Street Historical Society.</h2>
-          <p>The Society’s Al Qalam site invites additional information, stories, and <a href="{html.escape(links["wshs_submission"], quote=True)}" target="_blank" rel="noopener noreferrer">“names to add”</a>, although that invitation now comes too late to remedy the omission through the artwork’s original selection process. Copy this request, edit it in your own voice, and submit it through the Society’s form.</p>
+          <p>Copy this request, edit it in your own voice, and email it to the Society through its general contact address. The Society’s separate Al Qalam form invites additional information, stories, and <a href="{html.escape(links["wshs_names_submission"], quote=True)}" target="_blank" rel="noopener noreferrer">“names to add”</a>; it is cited below as evidence and is not the delivery channel for this campaign request.</p>
         </div>
         <div>
           <blockquote class="request-text" data-request-text>{html.escape(campaign["submission_request"])}</blockquote>
           <div class="action-buttons">
             <button class="button" type="button" data-copy-request>Copy the request</button>
-            <a class="button button--quiet" href="{html.escape(links["wshs_submission"], quote=True)}" target="_blank" rel="noopener noreferrer">Open the Society’s submission page</a>
+            <a class="button button--quiet" href="{html.escape(links["wshs_contact"], quote=True)}">Email the Society</a>
           </div>
           <p class="copy-status" data-copy-status aria-live="polite"></p>
         </div>
