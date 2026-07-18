@@ -62,7 +62,7 @@ The site distinguishes among peer-reviewed scholarship, official monument materi
 
 Key sources include:
 
-- the [current Al Qalam guide](https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park) and the Society’s [About page containing the phrase “names to add”](https://alqalamjourney.org/en/about_wshs);
+- the Society’s [current Al Qalam guide](https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park);
 - Benjamin Smith’s peer-reviewed study in [*Mashriq & Mahjar*](https://lebanesestudies.ojs.chass.ncsu.edu/index.php/mashriq/article/view/247);
 - the [Safahat/Hindawi contributor portrait of Haddad](https://www.safahat.org/contributors/63616315/) and the revised-sign image reproduced in the Community Board 1 presentation; and
 - the Hindawi Foundation’s [Arabic digital edition](https://www.hindawi.org/books/97517380/).
