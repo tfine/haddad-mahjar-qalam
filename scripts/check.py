@@ -106,6 +106,7 @@ def check_site() -> None:
     require("mailto:wshsnyc@gmail.com?subject=Al%20Qalam%20Monument" in site, "general WSHS contact email is not linked")
     require("submit it through the Society’s form" not in site, "stories form is still presented as the campaign delivery channel")
     require("Open the Society’s submission page" not in site, "stories form remains the campaign action button")
+    require("delivery channel" not in site, "redundant form-delivery explanation remains")
     require("Poets in the Park" not in site, "disallowed Al Qalam subtitle remains in campaign copy")
     require("Send the request to the Washington Street Historical Society." in site, "campaign addressee is wrong")
     require("Send the request to Al Qalam." not in site, "artwork must not be treated as the campaign addressee")

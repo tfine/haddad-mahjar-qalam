@@ -23,6 +23,6 @@ For integration into an existing layout:
 | `dist/downloads/Al_Qalam_Sign_Text_Diff_CB1.pdf` | `/assets/qalam/Al_Qalam_Sign_Text_Diff_CB1.pdf` |
 | `dist/downloads/Al_Qalam_Sign_CB1_Presentation_Todd_Fine.pptx` | `/assets/qalam/Al_Qalam_Sign_CB1_Presentation_Todd_Fine.pptx` |
 
-Add “Qalam” to the host site’s Campaigns index and address the campaign’s primary action to the Washington Street Historical Society through its general contact email. The Society’s Al Qalam About page contains the phrase “names to add” and points to a general story form, but does not establish a formal sculpture-roster process. Cite the About page only as evidence, not as the campaign’s delivery channel. The PPTX is dated for the July 21, 2026 Community Board 1 committee meeting and should be described as “prepared for” that meeting until it has taken place.
+Add “Qalam” to the host site’s Campaigns index and address the campaign’s primary action to the Washington Street Historical Society through its general contact email. Cite the Society’s Al Qalam About page as evidence for its “names to add” wording. The PPTX is dated for the July 21, 2026 Community Board 1 committee meeting and should be described as “prepared for” that meeting until it has taken place.
 
 The HTML deliberately follows the visual grammar of washingtonstreet.group—white ground, black serif display type, uppercase sans-serif navigation, thin rules, and a restrained ochre accent—without depending on its private stylesheets.
