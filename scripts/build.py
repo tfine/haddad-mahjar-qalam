@@ -385,6 +385,7 @@ def build_single_page_book(campaign: dict, documents: list[Document], numbers: d
     </a>
     <nav class="edition-resources" aria-label="Edition resources">
       <a href="{html.escape(links["source"], quote=True)}" target="_blank" rel="noopener noreferrer">Arabic original</a>
+      <a href="{html.escape(links["repository"], quote=True)}" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="tales-of-the-mahjar.epub" download>EPUB</a>
       <a href="txt/tales-of-the-mahjar-complete.txt" download>TXT</a>
     </nav>
@@ -405,6 +406,7 @@ def build_single_page_book(campaign: dict, documents: list[Document], numbers: d
       <aside class="edition-notice" aria-label="Translation notice">
         <strong>Edition notice.</strong> {html.escape(campaign["translation_notice"])}
         <a href="{html.escape(links["source"], quote=True)}" target="_blank" rel="noopener noreferrer">Read the Arabic original.</a>
+        <a href="{html.escape(links["repository"], quote=True)}" target="_blank" rel="noopener noreferrer">View the edition source and revision history.</a>
       </aside>
 
       <article class="book" id="book">

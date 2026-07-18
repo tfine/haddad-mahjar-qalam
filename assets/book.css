@@ -208,8 +208,7 @@ a:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 440px) {
-  .edition-resources a:nth-child(2),
-  .edition-resources a:nth-child(3) { display: none; }
+  .edition-resources a:not(:first-child) { display: none; }
   .book-section p { font-size: 1.03rem; }
 }
 

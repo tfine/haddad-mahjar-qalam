@@ -80,8 +80,8 @@
       "number": "03",
       "label": "The book",
       "text": "This repository makes Haddad’s preface and all thirty-two stories available in English, with critical notes and reproducible TXT, EPUB, and HTML editions.",
-      "link_label": "Read the source edition",
-      "url": "https://www.hindawi.org/books/97517380/"
+      "link_label": "Inspect the open-edition repository",
+      "url": "https://github.com/tfine/haddad-mahjar-qalam"
     },
     {
       "number": "04",
@@ -116,6 +116,7 @@
     "wshs": "https://washingtonstreethistoricalsociety.org/",
     "official_qalam": "https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park",
     "wsag": "https://washingtonstreet.group/",
+    "repository": "https://github.com/tfine/haddad-mahjar-qalam",
     "source": "https://www.hindawi.org/books/97517380/"
   }
 }
