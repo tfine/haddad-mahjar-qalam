@@ -63,7 +63,8 @@ Key sources include:
 
 - the [current Al Qalam guide](https://alqalamjourney.org/en/themes/al-qalam-poets-in-the-park) and its [official page inviting names to add](https://alqalamjourney.org/en/send_in);
 - Benjamin Smith’s peer-reviewed study in [*Mashriq & Mahjar*](https://lebanesestudies.ojs.chass.ncsu.edu/index.php/mashriq/article/view/247);
-- the Arab American National Museum’s [Pen League digital exhibition](https://arabamericanmuseum.org/exhibition/al-rabita-al-qalamiyya-the-pen-league-a-digital-exhibition/); and
+- a [public-domain copy of the widely reproduced 1920 Pen League group photograph](https://commons.wikimedia.org/wiki/File:Algunos_miembros_de_Al-Rabita_al-Qalamiyya.jpg);
+- the Arab American National Museum’s [Pen League digital collection](https://aanm.contentdm.oclc.org/digital/collection/p16806coll19), one of several institutional presentations of the League; and
 - the Hindawi Foundation’s [Arabic digital edition](https://www.hindawi.org/books/97517380/).
 
 ## Licensing
