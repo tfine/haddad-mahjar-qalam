@@ -17,25 +17,6 @@
     });
   }
 
-  const requestText = document.querySelector("[data-request-text]");
-  const copyButton = document.querySelector("[data-copy-request]");
-  const copyStatus = document.querySelector("[data-copy-status]");
-  if (requestText && copyButton) {
-    copyButton.addEventListener("click", async function () {
-      try {
-        await navigator.clipboard.writeText(requestText.textContent.trim());
-        copyStatus.textContent = "Request copied to your clipboard.";
-      } catch (_error) {
-        const range = document.createRange();
-        range.selectNodeContents(requestText);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        copyStatus.textContent = "Request selected. Copy it from your browser.";
-      }
-    });
-  }
-
   const contentsDialog = document.querySelector("#reader-contents");
   const openContents = document.querySelector("[data-open-contents]");
   const closeContents = document.querySelector("[data-close-contents]");

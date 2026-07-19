@@ -276,24 +276,6 @@ def build_site(campaign: dict, documents: list[Document], numbers: dict[str, int
       </div>
     </section>
 
-    <section class="section" id="action">
-      <div class="wrap action-grid">
-        <div>
-          <p class="eyebrow">Add your voice</p>
-          <h2 class="section-title">Send the request to the Washington Street Historical Society.</h2>
-          <p>Copy this request, edit it in your own voice, and email it to the Society through its general contact address.</p>
-        </div>
-        <div>
-          <blockquote class="request-text" data-request-text>{html.escape(campaign["submission_request"])}</blockquote>
-          <div class="action-buttons">
-            <button class="button" type="button" data-copy-request>Copy the request</button>
-            <a class="button button--quiet" href="{html.escape(links["wshs_contact"], quote=True)}">Email the Society</a>
-          </div>
-          <p class="copy-status" data-copy-status aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="evidence">
       <div class="wrap">
         <div class="section-head">
